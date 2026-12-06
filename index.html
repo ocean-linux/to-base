@@ -7,1045 +7,201 @@
   <title>Team Ocean Database — Desktop Suite</title>
   <style id="base-styles">
     :root {
-      --bg-desktop: #06080d;
-      --win-bg: #0d111a;
-      --win-bar: #131926;
-      --panel-bg: #111724;
-      --panel-alt: #182032;
-      --panel-hover: #1f2940;
-      --border-soft: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text-main: #f1f5f9;
-      --text-sub: #94a3b8;
-      --text-dim: #64748b;
-      --accent: #3b82f6;
-      --accent-soft: rgba(59, 130, 246, 0.16);
-      --teal: #14b8a6;
-      --teal-soft: rgba(20, 184, 166, 0.15);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.15);
-      --rose: #fb7185;
-      --rose-soft: rgba(251, 113, 133, 0.15);
-      --emerald: #34d399;
+      --bg-desktop: #06080d; --win-bg: #0d111a; --win-bar: #131926; --panel-bg: #111724; --panel-alt: #182032; --panel-hover: #1f2940;
+      --border-soft: rgba(255, 255, 255, 0.08); --border-strong: rgba(255, 255, 255, 0.16);
+      --text-main: #f1f5f9; --text-sub: #94a3b8; --text-dim: #64748b;
+      --accent: #3b82f6; --accent-soft: rgba(59, 130, 246, 0.16); --teal: #14b8a6; --teal-soft: rgba(20, 184, 166, 0.15);
+      --amber: #f59e0b; --amber-soft: rgba(245, 158, 11, 0.15); --rose: #fb7185; --rose-soft: rgba(251, 113, 133, 0.15); --emerald: #34d399;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      background:
-        radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.12), transparent 45%),
-        radial-gradient(circle at 88% 85%, rgba(20, 184, 166, 0.1), transparent 45%),
-        var(--bg-desktop);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-    }
-
-    .app-window {
-      width: 100%;
-      max-width: 460px;
-      background: var(--win-bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
-      transition: max-width 0.24s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .app-window.suite-mode {
-      max-width: 1220px;
-      min-height: 680px;
-    }
-
-    .win-titlebar {
-      height: 38px;
-      background: var(--win-bar);
-      border-bottom: 1px solid var(--border-soft);
-      padding: 0 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      user-select: none;
-    }
-
-    .win-title-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-sub);
-    }
-
-    .win-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
-    }
-
-    .win-controls {
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    .win-body {
-      flex: 1;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif; }
+    body { background: radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.12), transparent 45%), radial-gradient(circle at 88% 85%, rgba(20, 184, 166, 0.1), transparent 45%), var(--bg-desktop); color: var(--text-main); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 16px; }
+    .app-window { width: 100%; max-width: 460px; background: var(--win-bg); border: 1px solid var(--border-strong); border-radius: 14px; overflow: hidden; box-shadow: 0 28px 75px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.04) inset; transition: max-width 0.24s ease; display: flex; flex-direction: column; }
+    .app-window.suite-mode { max-width: 1220px; min-height: 680px; }
+    .win-titlebar { height: 38px; background: var(--win-bar); border-bottom: 1px solid var(--border-soft); padding: 0 14px; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+    .win-title-left { display: flex; align-items: center; gap: 9px; font-size: 0.8rem; font-weight: 600; color: var(--text-sub); }
+    .win-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px rgba(52, 211, 153, 0.7); }
+    .win-controls { font-size: 0.72rem; color: var(--text-dim); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .win-body { flex: 1; padding: 26px; display: flex; flex-direction: column; }
     .app-window.suite-mode .win-body { padding: 16px; }
-
-    .win-statusbar {
-      height: 28px;
-      background: var(--win-bar);
-      border-top: 1px solid var(--border-soft);
-      padding: 0 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.73rem;
-      color: var(--text-dim);
-    }
-
-    @keyframes nudgeErr {
-      0%, 100% { transform: translateX(0); }
-      25%, 75% { transform: translateX(-6px); }
-      50% { transform: translateX(6px); }
-    }
-
-    .nudge {
-      animation: nudgeErr 0.25s ease;
-      border-color: rgba(251, 113, 133, 0.65) !important;
-    }
-
-    .brand-header {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(59, 130, 246, 0.4);
-      color: #60a5fa;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.9rem;
-    }
-
+    .win-statusbar { height: 28px; background: var(--win-bar); border-top: 1px solid var(--border-soft); padding: 0 14px; display: flex; justify-content: space-between; align-items: center; font-size: 0.73rem; color: var(--text-dim); }
+    @keyframes nudgeErr { 0%, 100% { transform: translateX(0); } 25%, 75% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
+    .nudge { animation: nudgeErr 0.25s ease; border-color: rgba(251, 113, 133, 0.65) !important; }
+    .brand-header { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 20px; }
+    .brand-badge { width: 36px; height: 36px; border-radius: 9px; background: var(--accent-soft); border: 1px solid rgba(59, 130, 246, 0.4); color: #60a5fa; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; }
     .brand-name { font-size: 1.32rem; font-weight: 700; letter-spacing: -0.02em; }
     .brand-name span { color: var(--amber); }
     .sub-caption { font-size: 0.76rem; color: var(--text-sub); margin-top: 2px; }
-
     .field { margin-bottom: 12px; position: relative; }
     .field-label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-sub); margin-bottom: 5px; }
     .req { color: var(--rose); }
-
-    .field input, .field select {
-      width: 100%;
-      padding: 11px 38px 11px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border-soft);
-      background: var(--panel-bg);
-      color: var(--text-main);
-      font-size: 0.88rem;
-    }
-
-    .field input:focus, .field select:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
-    }
-
-    .eye-btn {
-      position: absolute;
-      right: 10px;
-      bottom: 9px;
-      background: none;
-      border: none;
-      color: var(--text-sub);
-      cursor: pointer;
-      padding: 3px;
-      display: flex;
-    }
-
-    .verify-box {
-      background: var(--panel-bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 11px;
-      margin-bottom: 12px;
-    }
-
+    .field input, .field select { width: 100%; padding: 11px 38px 11px 12px; border-radius: 8px; border: 1px solid var(--border-soft); background: var(--panel-bg); color: var(--text-main); font-size: 0.88rem; }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2); }
+    .eye-btn { position: absolute; right: 10px; bottom: 9px; background: none; border: none; color: var(--text-sub); cursor: pointer; padding: 3px; display: flex; }
+    .verify-box { background: var(--panel-bg); border: 1px solid var(--border-strong); border-radius: 10px; padding: 11px; margin-bottom: 12px; }
     .verify-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
-
-    .verify-tab {
-      padding: 7px;
-      border-radius: 7px;
-      border: 1px solid var(--border-soft);
-      background: var(--panel-alt);
-      color: var(--text-sub);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .verify-tab.active {
-      background: var(--accent-soft);
-      border-color: rgba(59, 130, 246, 0.45);
-      color: #93c5fd;
-    }
-
+    .verify-tab { padding: 7px; border-radius: 7px; border: 1px solid var(--border-soft); background: var(--panel-alt); color: var(--text-sub); font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .verify-tab.active { background: var(--accent-soft); border-color: rgba(59, 130, 246, 0.45); color: #93c5fd; }
     .camera-stage { display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .camera-preview { width: 100%; max-height: 180px; border-radius: 8px; background: #040609; object-fit: cover; }
     .captured-thumb { width: 72px; height: 72px; border-radius: 8px; object-fit: cover; border: 2px solid var(--emerald); }
-
     .pw-meter { height: 6px; border-radius: 4px; background: var(--border-soft); overflow: hidden; margin: 8px 0 2px; }
     .pw-meter > div { height: 100%; width: 0; transition: width .2s, background .2s; }
     .recovery-code { display: block; font-family: ui-monospace, Consolas, monospace; font-size: 1.05rem; letter-spacing: .07em; word-break: break-all; margin: 8px 0; padding: 10px; border-radius: 8px; background: var(--win-bg); border: 1px dashed var(--border-soft); user-select: all; }
     .otp-row { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
-    .otp-row input {
-      flex: 1;
-      min-width: 120px;
-      padding: 9px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border-soft);
-      background: var(--panel-alt);
-      color: var(--text-main);
-      font-size: 0.84rem;
-    }
-
-    .verify-pill {
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      display: inline-block;
-      margin-top: 6px;
-    }
-
+    .otp-row input { flex: 1; min-width: 120px; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border-soft); background: var(--panel-alt); color: var(--text-main); font-size: 0.84rem; }
+    .verify-pill { font-size: 0.74rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; display: inline-block; margin-top: 6px; }
     .v-ok { background: rgba(52, 211, 153, 0.14); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.35); }
     .v-wait { background: var(--amber-soft); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
-
     .check-row { display: flex; gap: 12px 16px; flex-wrap: wrap; margin: 4px 0 12px; }
     .check-opt { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-sub); cursor: pointer; }
     .check-opt input { accent-color: var(--accent); }
-
-    .perm-panel {
-      background: var(--panel-bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 9px;
-      padding: 10px 12px;
-      margin: 8px 0 10px;
-    }
-
-    .perm-panel-title {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #93c5fd;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .btn-exe {
-      width: 100%;
-      padding: 11px 16px;
-      border-radius: 8px;
-      border: 1px solid rgba(59, 130, 246, 0.5);
-      background: linear-gradient(180deg, #3b82f6, #2563eb);
-      color: #fff;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
+    .perm-panel { background: var(--panel-bg); border: 1px solid var(--border-strong); border-radius: 9px; padding: 10px 12px; margin: 8px 0 10px; }
+    .perm-panel-title { font-size: 0.74rem; font-weight: 700; color: #93c5fd; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; display: block; }
+    .btn-exe { width: 100%; padding: 11px 16px; border-radius: 8px; border: 1px solid rgba(59, 130, 246, 0.5); background: linear-gradient(180deg, #3b82f6, #2563eb); color: #fff; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
     .btn-exe:hover { filter: brightness(1.06); }
-
-    .btn-sub-full {
-      width: 100%;
-      margin-top: 8px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--panel-alt);
-      color: var(--text-main);
-      font-size: 0.83rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
+    .btn-sub-full { width: 100%; margin-top: 8px; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--panel-alt); color: var(--text-main); font-size: 0.83rem; font-weight: 600; cursor: pointer; }
     .btn-sub-full:hover { background: var(--panel-hover); }
-
-    .btn-ghost {
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--panel-alt);
-      color: var(--text-main);
-      font-size: 0.79rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
+    .btn-ghost { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--panel-alt); color: var(--text-main); font-size: 0.79rem; font-weight: 600; cursor: pointer; }
     .btn-ghost:hover { background: var(--panel-hover); }
     .btn-ghost.active-tool { background: var(--accent-soft); border-color: rgba(59, 130, 246, 0.5); color: #93c5fd; }
-
-    .btn-teal {
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(20, 184, 166, 0.4);
-      background: var(--teal-soft);
-      color: #5eead4;
-      font-size: 0.79rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
+    .btn-teal { padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(20, 184, 166, 0.4); background: var(--teal-soft); color: #5eead4; font-size: 0.79rem; font-weight: 600; cursor: pointer; }
     .btn-teal:hover { background: rgba(20, 184, 166, 0.24); }
-
-    .btn-rose {
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(251, 113, 133, 0.4);
-      background: var(--rose-soft);
-      color: #fda4af;
-      font-size: 0.79rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .quick-users {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-soft);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .user-chip {
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--panel-bg);
-      border: 1px solid var(--border-soft);
-      color: var(--text-main);
-      font-size: 0.78rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .btn-rose { padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(251, 113, 133, 0.4); background: var(--rose-soft); color: #fda4af; font-size: 0.79rem; font-weight: 600; cursor: pointer; }
+    .quick-users { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-soft); display: flex; flex-wrap: wrap; gap: 7px; }
+    .user-chip { padding: 5px 11px; border-radius: 999px; background: var(--panel-bg); border: 1px solid var(--border-soft); color: var(--text-main); font-size: 0.78rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .user-chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
     .user-chip.is-disabled { border-color: rgba(251, 113, 133, 0.35); background: rgba(251, 113, 133, 0.08); color: #fda4af; }
     .user-chip.is-disabled::before { background: var(--rose); }
-
-    .top-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border-soft);
-      position: relative;
-      z-index: 25;
-    }
-
+    .top-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border-soft); position: relative; z-index: 25; }
     .profile-wrap { position: relative; }
-
-    .profile-trigger {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 13px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--panel-alt);
-      color: var(--text-main);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
+    .profile-trigger { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--panel-alt); color: var(--text-main); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
     .profile-trigger:hover { border-color: var(--accent); }
-
-    .profile-dropdown {
-      position: absolute;
-      right: 0;
-      top: calc(100% + 6px);
-      width: 266px;
-      background: var(--panel-alt);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 11px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.82);
-      z-index: 50;
-    }
-
-    .profile-info-card {
-      padding: 9px;
-      border-radius: 8px;
-      background: var(--panel-bg);
-      border: 1px solid var(--border-soft);
-      margin-bottom: 8px;
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
+    .profile-dropdown { position: absolute; right: 0; top: calc(100% + 6px); width: 266px; background: var(--panel-alt); border: 1px solid var(--border-strong); border-radius: 10px; padding: 11px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.82); z-index: 50; }
+    .profile-info-card { padding: 9px; border-radius: 8px; background: var(--panel-bg); border: 1px solid var(--border-soft); margin-bottom: 8px; display: flex; gap: 10px; align-items: center; }
     .profile-avatar-img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
     .profile-info-card strong { display: block; font-size: 0.86rem; }
     .profile-info-card span { display: block; font-size: 0.72rem; color: var(--text-sub); margin-top: 2px; }
-
     .profile-menu-list { display: flex; flex-direction: column; gap: 4px; }
-
-    .profile-menu-item {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 7px;
-      border: none;
-      background: transparent;
-      color: var(--text-main);
-      font-size: 0.81rem;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-    }
-
+    .profile-menu-item { width: 100%; padding: 8px 10px; border-radius: 7px; border: none; background: transparent; color: var(--text-main); font-size: 0.81rem; font-weight: 600; text-align: left; cursor: pointer; display: flex; justify-content: space-between; }
     .profile-menu-item:hover { background: var(--panel-hover); }
     .profile-menu-item.danger { color: #fda4af; }
-
-    .badge-admin {
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--amber-soft);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: #fcd34d;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
+    .badge-admin { padding: 6px 12px; border-radius: 999px; background: var(--amber-soft); border: 1px solid rgba(245, 158, 11, 0.4); color: #fcd34d; font-size: 0.8rem; font-weight: 600; }
     .suite-body { display: flex; gap: 14px; flex: 1; min-height: 520px; }
-
-    .left-sidebar {
-      width: 62px;
-      flex-shrink: 0;
-      background: var(--panel-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 10px 8px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transition: width 0.24s ease, border-color 0.2s ease;
-      z-index: 6;
-    }
-
-    .left-sidebar:hover, .left-sidebar.expanded {
-      width: 224px;
-      border-color: rgba(59, 130, 246, 0.45);
-      box-shadow: 10px 0 24px rgba(0, 0, 0, 0.5);
-    }
-
+    .left-sidebar { width: 62px; flex-shrink: 0; background: var(--panel-bg); border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px 8px; display: flex; flex-direction: column; overflow: hidden; transition: width 0.24s ease, border-color 0.2s ease; z-index: 6; }
+    .left-sidebar:hover, .left-sidebar.expanded { width: 224px; border-color: rgba(59, 130, 246, 0.45); box-shadow: 10px 0 24px rgba(0, 0, 0, 0.5); }
     .sidebar-group { display: flex; flex-direction: column; gap: 5px; }
-
-    .sidebar-header-hint {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 8px 10px;
-      border-bottom: 1px solid var(--border-soft);
-      margin-bottom: 4px;
-      white-space: nowrap;
-      color: var(--text-dim);
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
+    .sidebar-header-hint { display: flex; align-items: center; gap: 10px; padding: 6px 8px 10px; border-bottom: 1px solid var(--border-soft); margin-bottom: 4px; white-space: nowrap; color: var(--text-dim); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
     .sidebar-header-hint svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--accent); }
-
-    .side-item {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      width: 100%;
-      padding: 9px 10px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-sub);
-      font-size: 0.83rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: left;
-      white-space: nowrap;
-    }
-
+    .side-item { display: flex; align-items: center; gap: 11px; width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--text-sub); font-size: 0.83rem; font-weight: 600; cursor: pointer; text-align: left; white-space: nowrap; }
     .side-item svg { width: 18px; height: 18px; flex-shrink: 0; }
     .side-item:hover { background: var(--panel-alt); color: var(--text-main); }
     .side-item.active { background: var(--accent-soft); color: #93c5fd; border-color: rgba(59, 130, 246, 0.35); }
-
     .side-label { opacity: 0; transition: opacity 0.16s ease; }
     .left-sidebar:hover .side-label, .left-sidebar.expanded .side-label { opacity: 1; }
-
-    .side-badge {
-      margin-left: auto;
-      font-size: 0.69rem;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: var(--panel-alt);
-      color: var(--text-sub);
-    }
-
-    .suite-stage {
-      flex: 1;
-      min-width: 0;
-      background: var(--panel-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .restricted-notice {
-      background: var(--rose-soft);
-      border: 1px solid rgba(251, 113, 133, 0.4);
-      color: #fda4af;
-      border-radius: 10px;
-      padding: 20px;
-      text-align: center;
-      font-size: 0.86rem;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
+    .side-badge { margin-left: auto; font-size: 0.69rem; padding: 1px 6px; border-radius: 999px; background: var(--panel-alt); color: var(--text-sub); }
+    .suite-stage { flex: 1; min-width: 0; background: var(--panel-bg); border: 1px solid var(--border-soft); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; }
+    .restricted-notice { background: var(--rose-soft); border: 1px solid rgba(251, 113, 133, 0.4); color: #fda4af; border-radius: 10px; padding: 20px; text-align: center; font-size: 0.86rem; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border-soft); }
     .section-head h3 { font-size: 1.02rem; font-weight: 700; }
     .section-head p { font-size: 0.78rem; color: var(--text-sub); margin-top: 2px; }
-
     .inline-form { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
-
-    .inline-form input, .inline-form select {
-      flex: 1;
-      min-width: 130px;
-      padding: 9px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border-soft);
-      background: var(--win-bg);
-      color: var(--text-main);
-      font-size: 0.84rem;
-    }
-
+    .inline-form input, .inline-form select { flex: 1; min-width: 130px; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border-soft); background: var(--win-bg); color: var(--text-main); font-size: 0.84rem; }
     .drive-topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-
-    .drive-search-box {
-      flex: 1;
-      min-width: 200px;
-      max-width: 340px;
-      padding: 8px 13px;
-      border-radius: 8px;
-      border: 1px solid var(--border-soft);
-      background: var(--win-bg);
-      color: var(--text-main);
-      font-size: 0.83rem;
-    }
-
+    .drive-search-box { flex: 1; min-width: 200px; max-width: 340px; padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border-soft); background: var(--win-bg); color: var(--text-main); font-size: 0.83rem; }
     .drive-layout { display: grid; grid-template-columns: 195px 1fr; gap: 12px; flex: 1; min-height: 340px; }
-
-    .drive-sidebar {
-      background: var(--win-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 9px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .drive-new-btn {
-      width: 100%;
-      padding: 8px 11px;
-      border-radius: 8px;
-      border: 1px solid rgba(59, 130, 246, 0.45);
-      background: var(--accent-soft);
-      color: #93c5fd;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 6px;
-      text-align: left;
-    }
-
-    .drive-nav-btn {
-      width: 100%;
-      padding: 7px 9px;
-      border-radius: 7px;
-      border: none;
-      background: transparent;
-      color: var(--text-sub);
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-bottom: 2px;
-    }
-
+    .drive-sidebar { background: var(--win-bg); border: 1px solid var(--border-soft); border-radius: 9px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .drive-new-btn { width: 100%; padding: 8px 11px; border-radius: 8px; border: 1px solid rgba(59, 130, 246, 0.45); background: var(--accent-soft); color: #93c5fd; font-size: 0.8rem; font-weight: 700; cursor: pointer; margin-bottom: 6px; text-align: left; }
+    .drive-nav-btn { width: 100%; padding: 7px 9px; border-radius: 7px; border: none; background: transparent; color: var(--text-sub); font-size: 0.8rem; font-weight: 600; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 7px; margin-bottom: 2px; }
     .drive-nav-btn:hover { background: var(--panel-alt); color: var(--text-main); }
     .drive-nav-btn.active { background: var(--accent-soft); color: #93c5fd; }
-
     .quota-card { padding-top: 8px; border-top: 1px solid var(--border-soft); font-size: 0.72rem; color: var(--text-sub); }
     .quota-bar { width: 100%; height: 5px; border-radius: 999px; background: var(--panel-alt); overflow: hidden; margin: 5px 0 3px; }
     .quota-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--teal)); width: 8%; }
-
-    .drive-main {
-      background: var(--win-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 9px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .drive-subbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
+    .drive-main { background: var(--win-bg); border: 1px solid var(--border-soft); border-radius: 9px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .drive-subbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: 8px; border-bottom: 1px solid var(--border-soft); }
     .breadcrumb { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 0.8rem; }
-
-    .crumb-btn {
-      background: var(--panel-alt);
-      border: 1px solid var(--border-soft);
-      color: var(--text-main);
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .drive-drop-strip {
-      border: 1px dashed rgba(59, 130, 246, 0.45);
-      background: rgba(59, 130, 246, 0.05);
-      border-radius: 8px;
-      padding: 10px;
-      text-align: center;
-      cursor: pointer;
-      font-size: 0.78rem;
-      color: var(--text-sub);
-    }
-
+    .crumb-btn { background: var(--panel-alt); border: 1px solid var(--border-soft); color: var(--text-main); padding: 3px 8px; border-radius: 6px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+    .drive-drop-strip { border: 1px dashed rgba(59, 130, 246, 0.45); background: rgba(59, 130, 246, 0.05); border-radius: 8px; padding: 10px; text-align: center; cursor: pointer; font-size: 0.78rem; color: var(--text-sub); }
     .drive-drop-strip:hover, .drive-drop-strip.over { background: rgba(59, 130, 246, 0.14); color: var(--text-main); }
-
     .drive-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 9px; max-height: 280px; overflow-y: auto; }
-
-    .drive-tile {
-      background: var(--panel-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 9px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 7px;
-      position: relative;
-    }
-
+    .drive-tile { background: var(--panel-bg); border: 1px solid var(--border-soft); border-radius: 9px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px; position: relative; }
     .drive-tile:hover { background: var(--panel-alt); border-color: var(--border-strong); }
     .drive-tile.menu-open, .drive-list-row.menu-open { z-index: 30; }
-
     .drive-tile-top { display: flex; justify-content: space-between; align-items: center; }
-
-    .drive-icon-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 7px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--panel-alt);
-      border: 1px solid var(--border-soft);
-    }
-
+    .drive-icon-badge { width: 32px; height: 32px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--panel-alt); border: 1px solid var(--border-soft); }
     .drive-tile-name { font-size: 0.82rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
     .drive-tile-meta { font-size: 0.7rem; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
     .drive-list { display: flex; flex-direction: column; gap: 5px; max-height: 280px; overflow-y: auto; }
-
-    .drive-list-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 11px;
-      border-radius: 8px;
-      background: var(--panel-bg);
-      border: 1px solid var(--border-soft);
-      position: relative;
-    }
-
-    .dots-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      border: none;
-      background: transparent;
-      color: var(--text-sub);
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
+    .drive-list-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 11px; border-radius: 8px; background: var(--panel-bg); border: 1px solid var(--border-soft); position: relative; }
+    .dots-btn { width: 26px; height: 26px; border-radius: 6px; border: none; background: transparent; color: var(--text-sub); font-size: 0.92rem; font-weight: 700; cursor: pointer; }
     .dots-btn:hover { background: var(--panel-hover); color: var(--text-main); }
-
-    .dots-popover {
-      position: absolute;
-      right: 6px;
-      top: 34px;
-      width: 192px;
-      background: var(--panel-alt);
-      border: 1px solid var(--border-strong);
-      border-radius: 9px;
-      padding: 5px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.88);
-      z-index: 60;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .dots-action {
-      width: 100%;
-      padding: 7px 10px;
-      border-radius: 6px;
-      border: none;
-      background: transparent;
-      color: var(--text-main);
-      font-size: 0.78rem;
-      font-weight: 500;
-      text-align: left;
-      cursor: pointer;
-    }
-
+    .dots-popover { position: absolute; right: 6px; top: 34px; width: 192px; background: var(--panel-alt); border: 1px solid var(--border-strong); border-radius: 9px; padding: 5px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.88); z-index: 60; display: flex; flex-direction: column; gap: 2px; }
+    .dots-action { width: 100%; padding: 7px 10px; border-radius: 6px; border: none; background: transparent; color: var(--text-main); font-size: 0.78rem; font-weight: 500; text-align: left; cursor: pointer; }
     .dots-action:hover { background: var(--panel-hover); color: #93c5fd; }
     .dots-divider { height: 1px; background: var(--border-soft); margin: 3px 4px; }
     .dots-action.danger { color: #fda4af; }
     .dots-action.danger:hover { background: var(--rose-soft); color: #fff; }
-
     .converter-panel { background: var(--win-bg); border: 1px solid var(--border-soft); border-radius: 9px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
     .converter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
-
-    .conv-box {
-      background: var(--panel-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
+    .conv-box { background: var(--panel-bg); border: 1px solid var(--border-soft); border-radius: 8px; padding: 11px; display: flex; flex-direction: column; gap: 7px; }
     .conv-box label { font-size: 0.73rem; font-weight: 700; color: var(--text-sub); text-transform: uppercase; }
-
-    .conv-box select, .conv-box input {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 7px;
-      border: 1px solid var(--border-soft);
-      background: var(--win-bg);
-      color: var(--text-main);
-      font-size: 0.82rem;
-    }
-
-    .conv-live-preview {
-      background: var(--panel-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 11px;
-      font-size: 0.78rem;
-      color: var(--text-sub);
-      max-height: 165px;
-      overflow: auto;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      white-space: pre-wrap;
-    }
-
+    .conv-box select, .conv-box input { width: 100%; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--border-soft); background: var(--win-bg); color: var(--text-main); font-size: 0.82rem; }
+    .conv-live-preview { background: var(--panel-bg); border: 1px solid var(--border-soft); border-radius: 8px; padding: 11px; font-size: 0.78rem; color: var(--text-sub); max-height: 165px; overflow: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; white-space: pre-wrap; }
     .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 9px; max-height: 330px; overflow-y: auto; }
-
-    .note-card {
-      background: var(--win-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 9px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
+    .note-card { background: var(--win-bg); border: 1px solid var(--border-soft); border-radius: 9px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
     .note-card.pinned { border-color: rgba(245, 158, 11, 0.45); }
     .note-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
     .note-title-row strong { font-size: 0.88rem; }
     .note-body { font-size: 0.8rem; color: var(--text-sub); line-height: 1.45; white-space: pre-wrap; }
-
-    .note-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 7px;
-      border-top: 1px solid var(--border-soft);
-      font-size: 0.7rem;
-      color: var(--text-dim);
-    }
-
+    .note-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 7px; border-top: 1px solid var(--border-soft); font-size: 0.7rem; color: var(--text-dim); }
     .stack-list { display: flex; flex-direction: column; gap: 7px; max-height: 310px; overflow-y: auto; }
-
-    .row-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: var(--win-bg);
-      border: 1px solid var(--border-soft);
-      flex-wrap: wrap;
-    }
-
+    .row-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: var(--win-bg); border: 1px solid var(--border-soft); flex-wrap: wrap; }
     .row-meta strong { display: block; font-size: 0.86rem; }
     .row-meta span { font-size: 0.73rem; color: var(--text-sub); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .row-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-
-    .btn-xs {
-      padding: 5px 9px;
-      border-radius: 7px;
-      border: 1px solid var(--border-strong);
-      background: var(--panel-alt);
-      color: var(--text-main);
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
+    .btn-xs { padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border-strong); background: var(--panel-alt); color: var(--text-main); font-size: 0.74rem; font-weight: 600; cursor: pointer; }
     .btn-xs:hover { border-color: var(--accent); }
     .btn-xs.warn { border-color: rgba(245, 158, 11, 0.38); color: #fcd34d; }
     .btn-xs.del { border-color: rgba(251, 113, 133, 0.38); color: #fda4af; }
-
     .finance-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
-
     .fin-box { background: var(--win-bg); border: 1px solid var(--border-soft); border-radius: 8px; padding: 11px 13px; }
     .fin-box small { display: block; font-size: 0.7rem; color: var(--text-sub); text-transform: uppercase; margin-bottom: 3px; }
     .fin-val { font-size: 1.02rem; font-weight: 700; }
     .fin-in { color: var(--emerald); }
     .fin-out { color: var(--rose); }
     .fin-bal { color: #60a5fa; }
-
     .cat-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-
-    .cat-pill {
-      font-size: 0.72rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--win-bg);
-      border: 1px solid var(--border-soft);
-      color: var(--text-sub);
-    }
-
-    .drawer {
-      margin-bottom: 10px;
-      padding: 12px 14px;
-      border-radius: 9px;
-      background: var(--win-bg);
-      border: 1px solid rgba(59, 130, 246, 0.4);
-    }
-
+    .cat-pill { font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; background: var(--win-bg); border: 1px solid var(--border-soft); color: var(--text-sub); }
+    .drawer { margin-bottom: 10px; padding: 12px 14px; border-radius: 9px; background: var(--win-bg); border: 1px solid rgba(59, 130, 246, 0.4); }
     .drawer-title { font-size: 0.83rem; font-weight: 700; color: #93c5fd; margin-bottom: 8px; display: block; }
     .drawer-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-
-    .drawer-row input {
-      flex: 1;
-      min-width: 140px;
-      padding: 9px 11px;
-      border-radius: 7px;
-      border: 1px solid var(--border-soft);
-      background: var(--panel-bg);
-      color: var(--text-main);
-      font-size: 0.84rem;
-    }
-
-    .patch-editor {
-      width: 100%;
-      min-height: 150px;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: #05070c;
-      color: #e2e8f0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
-      line-height: 1.45;
-      resize: vertical;
-      margin-bottom: 8px;
-    }
-
+    .drawer-row input { flex: 1; min-width: 140px; padding: 9px 11px; border-radius: 7px; border: 1px solid var(--border-soft); background: var(--panel-bg); color: var(--text-main); font-size: 0.84rem; }
+    .patch-editor { width: 100%; min-height: 150px; padding: 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: #05070c; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.78rem; line-height: 1.45; resize: vertical; margin-bottom: 8px; }
     .admin-user-card { padding: 12px 14px; border-radius: 9px; background: var(--win-bg); border: 1px solid var(--border-soft); }
     .admin-user-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; cursor: pointer; }
-
-    .pill-tag {
-      font-size: 0.68rem;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-weight: 600;
-      margin-left: 6px;
-    }
-
+    .pill-tag { font-size: 0.68rem; padding: 2px 7px; border-radius: 999px; font-weight: 600; margin-left: 6px; }
     .tag-active { background: rgba(52, 211, 153, 0.14); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.32); }
     .tag-off { background: var(--rose-soft); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.35); }
     .tag-lockhidden { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.28); }
     .tag-perm { background: var(--accent-soft); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.32); }
-
-    .admin-user-body {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-soft);
-    }
-
+    .admin-user-body { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-soft); }
     .footer-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-
     .feedback { margin-top: 8px; font-size: 0.8rem; min-height: 18px; text-align: center; color: var(--emerald); }
     .feedback.err { color: var(--rose); }
-
     .upload-progress-box { background: var(--panel-bg); border: 1px solid rgba(59, 130, 246, 0.4); border-radius: 8px; padding: 8px 12px; }
-
-    .upload-progress-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: #93c5fd;
-      margin-bottom: 5px;
-    }
-
+    .upload-progress-top { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 600; color: #93c5fd; margin-bottom: 5px; }
     .progress-track { width: 100%; height: 6px; border-radius: 999px; background: var(--panel-alt); overflow: hidden; }
     .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--teal)); transition: width 0.14s ease; }
-
-    .media-viewer-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 6, 10, 0.85);
-      z-index: 100;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 18px;
-    }
-
-    .media-viewer-box {
-      width: 100%;
-      max-width: 820px;
-      max-height: 86vh;
-      background: var(--win-bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .media-viewer-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 9px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .media-viewer-body {
-      flex: 1;
-      overflow: auto;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: var(--panel-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 12px;
-      min-height: 260px;
-    }
-
+    .media-viewer-modal { position: fixed; inset: 0; background: rgba(4, 6, 10, 0.85); z-index: 100; display: flex; justify-content: center; align-items: center; padding: 18px; }
+    .media-viewer-box { width: 100%; max-width: 820px; max-height: 86vh; background: var(--win-bg); border: 1px solid var(--border-strong); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .media-viewer-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 9px; border-bottom: 1px solid var(--border-soft); }
+    .media-viewer-body { flex: 1; overflow: auto; display: flex; justify-content: center; align-items: center; background: var(--panel-bg); border: 1px solid var(--border-soft); border-radius: 8px; padding: 12px; min-height: 260px; }
     .media-viewer-body img { max-width: 100%; max-height: 62vh; border-radius: 6px; object-fit: contain; }
     .media-viewer-body video { width: 100%; max-height: 62vh; border-radius: 6px; background: #000; }
     .media-viewer-body audio { width: 100%; max-width: 500px; }
     .media-viewer-body iframe { width: 100%; height: 62vh; border: none; border-radius: 6px; background: #fff; }
-
-    .media-viewer-text {
-      width: 100%;
-      height: 56vh;
-      overflow: auto;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
-      line-height: 1.5;
-      color: var(--text-main);
-      white-space: pre-wrap;
-    }
-
+    .media-viewer-text { width: 100%; height: 56vh; overflow: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.8rem; line-height: 1.5; color: var(--text-main); white-space: pre-wrap; }
     .hidden { display: none !important; }
-
     @media (max-width: 820px) {
       .drive-layout { grid-template-columns: 1fr; }
       .suite-body { flex-direction: column; }
@@ -1157,7 +313,7 @@
     <div class="win-titlebar">
       <div class="win-title-left">
         <span class="win-dot"></span>
-        <span>Team Ocean Database • v10</span>
+        <span>Team Ocean Database • v11 Cloud</span>
       </div>
       <div class="win-controls">
         <span id="winModeTag">LOCKED</span>
@@ -1173,7 +329,7 @@
           <div class="brand-badge">TO</div>
           <div class="brand-name">Team Ocean <span>Database</span></div>
         </div>
-        <div class="sub-caption" style="text-align:center; margin:0 0 16px;">Encrypted workspace · access approved by admin</div>
+        <div class="sub-caption" style="text-align:center; margin:0 0 16px;">Encrypted workspace · saved online · access approved by admin</div>
 
         <div id="signInForm">
           <div class="field">
@@ -1420,7 +576,7 @@
                   </div>
 
                   <div class="quota-card">
-                    <div>Encrypted Storage</div>
+                    <div>Encrypted Online Storage</div>
                     <div class="quota-bar"><div class="quota-fill" id="driveQuotaFill"></div></div>
                     <div id="driveQuotaText">0 B stored</div>
                   </div>
@@ -1458,7 +614,7 @@
                 <div class="converter-grid">
                   <div class="conv-box">
                     <label>1. Source File</label>
-                    <select id="convSourceSelect" onchange="updateConverterLivePreview()"></select>
+                    <select id="convSourceSelect" onchange="syncConverterDefaultOutputName(); updateConverterLivePreview()"></select>
                     <input type="file" id="convDirectFile" onchange="onConverterDirectFile(event)" style="font-size:0.76rem;">
                   </div>
 
@@ -1657,14 +813,14 @@
         </div>
 
         <div id="adminLivePatchDrawer" class="drawer hidden">
-          <span class="drawer-title">Live Code Patcher (Users & Stored Files Stay Safe)</span>
+          <span class="drawer-title">Live Code Patcher (stored only in this browser; users & files stay safe)</span>
           <div class="drawer-row" style="margin-bottom:8px;">
             <select id="livePatchType" style="max-width:160px; padding:8px 10px; border-radius:7px; border:1px solid var(--border-strong); background:var(--panel-bg); color:var(--text-main); font-size:0.78rem;">
               <option value="js">JavaScript Code</option>
               <option value="css">CSS Styles</option>
               <option value="html">HTML Block</option>
             </select>
-            <span style="font-size:0.74rem; color:var(--text-sub);">Applied live without resetting partition data</span>
+            <span style="font-size:0.74rem; color:var(--text-sub);">Applied live without resetting data</span>
           </div>
           <textarea id="livePatchEditor" class="patch-editor" placeholder="// Paste JS, CSS, or HTML here..."></textarea>
           <div class="drawer-row">
@@ -1713,7 +869,7 @@
     </div>
 
     <div class="win-statusbar">
-      <span>AES-256-GCM Local Engine</span>
+      <span id="cloudStatus">AES-256-GCM • Online database</span>
       <span id="statusBarRight">Ready</span>
     </div>
   </div>
@@ -1735,17 +891,27 @@
   </div>
 
   <script>
+    // ============================================================
+    //  ONLINE DATABASE SETTINGS (Supabase)
+    //  The publishable key is meant to be public. Never put a
+    //  secret / service_role key in this file.
+    // ============================================================
+    const SUPABASE_URL = 'https://nrgajmnyyryezwjsnaej.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_CKbEtinGsZBHCeIaXd_lTQ_a2TmB0Wt';
+    const CLOUD_BUCKET = 'chunks';
+
     const ADMIN_ID = 'admin.ocean';
-    const PART_PREFIX = 'team_ocean_part_v9_';
-    const ADMIN_RECORD_KEY = 'team_ocean_admin_v9';
-    const LIVE_PATCH_KEY = 'team_ocean_live_patch_v9';
-    const DB_NAME = 'TeamOceanStore_v9';
-    const STORE_NAME = 'blob_chunks';
+    const PART_PREFIX = 'cloud_part_';
+    const ADMIN_RECORD_KEY = 'cloud_admin';
+    const DEFAULTS_KEY = 'cloud_defaults';
+    const LIVE_PATCH_KEY = 'team_ocean_live_patch_v9'; // stays in this browser only (it runs code)
+    const THROTTLE_KEY = 'team_ocean_fail_v1';
+    const THEME_KEY = 'team_ocean_theme_v1';
     const PART_SIZE = 2 * 1024 * 1024;
     const PBKDF2_ITERS = 35000;          // legacy accounts
     const PBKDF2_ITERS_NEW = 150000;     // new / upgraded accounts
     const IDLE_LOCK_MS = 10 * 60 * 1000; // auto-lock after 10 min idle
-    const THROTTLE_KEY = 'team_ocean_fail_v1';
+    const POLL_MS = 30000;
 
     const FEATURE_KEYS = [
       { id: 'database', label: 'Database Space' },
@@ -1785,13 +951,8 @@
     let activeRawKey = null;
     let activeAesKey = null;
     let activePartitionRecord = null;
-    let activePermissions = {
-      database: true,
-      notes: true,
-      converter: true,
-      passwords: true,
-      expenses: true
-    };
+    let activeRev = 0;
+    let activePermissions = { database: true, notes: true, converter: true, passwords: true, expenses: true };
     let adminRsaPriv = null;
     let adminRsaPubJwk = null;
     let pendingResetUser = '';
@@ -1809,20 +970,209 @@
     let modalBlobUrl = null;
     let directConverterFile = null;
     let convPreviewSeq = 0;
+    let convCache = { id: '', blob: null };
 
     const textEncoder = new TextEncoder();
     const textDecoder = new TextDecoder();
 
     let vaultData = { folders: [], files: [], notes: [], passwords: [], expenses: [] };
 
+    // ============================================================
+    //  CLOUD LAYER
+    //  Small records live in the "kv" table. A local copy (kvCache)
+    //  keeps the screens fast; every change is pushed online.
+    //  Encrypted file chunks live in the "chunks" storage bucket.
+    // ============================================================
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    function cloudHeaders(extra = {}) { return Object.assign({ apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY }, extra); }
+    function cloudError(msg) { const e = new Error(msg); e.cloud = true; return e; }
+
+    const kvCache = new Map();
+    const kvMeta = new Map();
+    const kvDirty = new Set();
+    let kvFlushing = null;
+
+    function kvGet(k) { return kvCache.has(k) ? kvCache.get(k) : null; }
+    function kvKeys() { return Array.from(kvCache.keys()); }
+    function kvSet(k, v) { kvCache.set(k, v); kvDirty.add(k); kvKick(); }
+
+    function kvKick() {
+      if (kvFlushing) return;
+      kvFlushing = kvFlushLoop().finally(() => { kvFlushing = null; if (kvDirty.size) kvKick(); });
+    }
+
+    async function kvFlushLoop() {
+      while (kvDirty.size) {
+        const k = kvDirty.values().next().value;
+        kvDirty.delete(k);
+        const ok = await kvPush(k);
+        if (!ok) {
+          setCloudStatus('offline');
+          toast('Could not save to the online database. Retrying soon...', 'err', 5000);
+          setTimeout(() => { kvDirty.add(k); kvKick(); }, 10000);
+        }
+      }
+    }
+
+    async function kvFlush() {
+      while (kvFlushing || kvDirty.size) {
+        if (!kvFlushing) kvKick();
+        await kvFlushing;
+      }
+    }
+
+    async function kvPush(k) {
+      for (let a = 0; a < 3; a++) {
+        try {
+          let r;
+          if (kvCache.has(k)) {
+            r = await fetch(`${SUPABASE_URL}/rest/v1/kv`, {
+              method: 'POST',
+              headers: cloudHeaders({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' }),
+              body: JSON.stringify({ key: k, value: kvCache.get(k), updated_at: new Date().toISOString() })
+            });
+          } else {
+            r = await fetch(`${SUPABASE_URL}/rest/v1/kv?key=eq.${encodeURIComponent(k)}`, { method: 'DELETE', headers: cloudHeaders() });
+          }
+          if (r.ok) return true;
+        } catch (e) { /* retry */ }
+        await sleep(700 * (a + 1));
+      }
+      return false;
+    }
+
+    async function kvSetNow(k, v) {
+      kvCache.set(k, v); kvDirty.delete(k);
+      await kvFlush();
+      if (!(await kvPush(k))) throw cloudError('Cannot reach the online database. Nothing was saved.');
+    }
+
+    async function kvRemoveNow(k) {
+      kvCache.delete(k); kvMeta.delete(k); kvDirty.delete(k);
+      await kvFlush();
+      if (!(await kvPush(k))) throw cloudError('Cannot reach the online database. Nothing was deleted.');
+    }
+
+    async function cloudLoad() {
+      let r;
+      try { r = await fetch(`${SUPABASE_URL}/rest/v1/kv?select=key,value,updated_at`, { headers: cloudHeaders() }); }
+      catch (e) { throw cloudError('Cannot reach the online database. Check your internet and try again.'); }
+      if (!r.ok) throw cloudError(`Online database error (${r.status}). Check the Supabase setup.`);
+      const rows = await r.json();
+      const seen = new Set();
+      for (const row of rows) {
+        seen.add(row.key);
+        if (kvDirty.has(row.key)) continue;
+        kvCache.set(row.key, row.value); kvMeta.set(row.key, row.updated_at || '');
+      }
+      for (const k of Array.from(kvCache.keys())) {
+        if (!seen.has(k) && !kvDirty.has(k)) { kvCache.delete(k); kvMeta.delete(k); }
+      }
+    }
+
+    async function cloudFetchKey(k) {
+      await kvFlush();
+      let r;
+      try { r = await fetch(`${SUPABASE_URL}/rest/v1/kv?key=eq.${encodeURIComponent(k)}&select=value,updated_at`, { headers: cloudHeaders() }); }
+      catch (e) { throw cloudError('Cannot reach the online database.'); }
+      if (!r.ok) throw cloudError(`Online database error (${r.status}).`);
+      const rows = await r.json();
+      if (rows.length) { kvCache.set(k, rows[0].value); kvMeta.set(k, rows[0].updated_at || ''); }
+      else { kvCache.delete(k); kvMeta.delete(k); }
+    }
+
+    async function refreshCloud() {
+      try { await cloudLoad(); setCloudStatus('online'); }
+      catch (e) { setCloudStatus('offline'); throw e; }
+    }
+
+    // Read the newest copy of a record, change it, save it back (so nothing a
+    // different device wrote in the meantime is overwritten).
+    async function updateRecord(key, mutate) {
+      await cloudFetchKey(key);
+      const raw = kvGet(key);
+      if (!raw) throw new Error('Record not found.');
+      const rec = JSON.parse(raw);
+      await mutate(rec);
+      try { await kvSetNow(key, JSON.stringify(rec)); }
+      catch (e) { kvCache.set(key, raw); throw e; }
+      return rec;
+    }
+
+    function setCloudStatus(state) {
+      const el = document.getElementById('cloudStatus'); if (!el) return;
+      el.innerText = state === 'online' ? '● AES-256-GCM • Online database connected'
+        : state === 'offline' ? '○ Online database not reachable'
+        : '◌ Connecting to online database...';
+    }
+
+    function cloudSig() { return kvKeys().sort().map(k => k + '@' + (kvMeta.get(k) || '')).join('|'); }
+
+    // ---- file chunks (Supabase Storage) ----
+    async function writeBinaryChunk(id, iv, cipherBuf) {
+      const body = new Uint8Array(12 + cipherBuf.byteLength);
+      body.set(iv, 0); body.set(new Uint8Array(cipherBuf), 12);
+      let lastErr = '';
+      for (let a = 0; a < 3; a++) {
+        try {
+          const r = await fetch(`${SUPABASE_URL}/storage/v1/object/${CLOUD_BUCKET}/${encodeURIComponent(id)}`, {
+            method: 'POST',
+            headers: cloudHeaders({ 'Content-Type': 'application/octet-stream', 'x-upsert': 'true' }),
+            body
+          });
+          if (r.ok) return;
+          lastErr = `HTTP ${r.status} ${(await r.text()).slice(0, 160)}`;
+        } catch (e) { lastErr = e.message || 'network error'; }
+        await sleep(800 * (a + 1));
+      }
+      throw new Error(lastErr || 'upload failed');
+    }
+
+    async function readBinaryChunk(id) {
+      for (let a = 0; a < 2; a++) {
+        try {
+          const r = await fetch(`${SUPABASE_URL}/storage/v1/object/${CLOUD_BUCKET}/${encodeURIComponent(id)}`, { headers: cloudHeaders() });
+          if (r.ok) {
+            const buf = await r.arrayBuffer();
+            if (buf.byteLength < 13) return null;
+            return { iv: new Uint8Array(buf.slice(0, 12)), cipherBuf: buf.slice(12) };
+          }
+          if (r.status === 400 || r.status === 404) return null;
+        } catch (e) { /* retry */ }
+        await sleep(600);
+      }
+      return null;
+    }
+
+    async function removeBinaryChunks(ids) {
+      for (let i = 0; i < ids.length; i += 100) {
+        try {
+          await fetch(`${SUPABASE_URL}/storage/v1/object/${CLOUD_BUCKET}`, {
+            method: 'DELETE',
+            headers: cloudHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({ prefixes: ids.slice(i, i + 100) })
+          });
+        } catch (e) { /* best effort */ }
+      }
+    }
+
+    function startCloudPolling() {
+      setInterval(async () => {
+        if (document.hidden) return;
+        const onAdmin = !!adminRsaPriv && !activeUsername;
+        const onAuth = !adminRsaPriv && !activeUsername;
+        if (!onAdmin && !onAuth) return;
+        const before = cloudSig();
+        try { await cloudLoad(); setCloudStatus('online'); } catch (e) { setCloudStatus('offline'); return; }
+        if (cloudSig() !== before) { if (onAdmin) renderAdminList(); else renderLoginChips(); }
+      }, POLL_MS);
+    }
+
+    // ============================================================
+    //  APP
+    // ============================================================
     function normalizePermissions(rawPerms) {
-      const base = {
-        database: true,
-        notes: true,
-        converter: true,
-        passwords: true,
-        expenses: true
-      };
+      const base = { database: true, notes: true, converter: true, passwords: true, expenses: true };
       if (!rawPerms || typeof rawPerms !== 'object') return base;
       for (const f of FEATURE_KEYS) {
         if (typeof rawPerms[f.id] === 'boolean') base[f.id] = rawPerms[f.id];
@@ -1834,11 +1184,8 @@
       const bytes = crypto.getRandomValues(new Uint8Array(24));
       let hex = '';
       for (let i = 0; i < bytes.length; i++) hex += bytes[i].toString(16).padStart(2, '0');
-      try {
-        window.history.replaceState(null, '', `#${tag}-${hex}`);
-      } catch (e) {
-        window.location.hash = `${tag}-${hex}`;
-      }
+      try { window.history.replaceState(null, '', `#${tag}-${hex}`); }
+      catch (e) { window.location.hash = `${tag}-${hex}`; }
     }
 
     function nextTick() { return new Promise(resolve => setTimeout(resolve, 0)); }
@@ -1900,10 +1247,9 @@
       setFeedback('adminFeedback', 'Live code patch reverted.');
     }
 
-    window.onload = () => {
+    window.onload = async () => {
       cycleUrlHash('auth');
       populateExtensionDropdown();
-      renderLoginChips();
       bindDragDrop();
       setupLeftEdgeHover();
       applySavedLivePatchOnStartup();
@@ -1915,6 +1261,10 @@
           renderDatabaseSection();
         }
       });
+      setCloudStatus('connecting');
+      try { await refreshCloud(); } catch (e) { shakeAuth(e.message); }
+      renderLoginChips();
+      startCloudPolling();
     };
 
     function populateExtensionDropdown() {
@@ -1934,7 +1284,6 @@
       });
     }
 
-
     function openRegistrationForm() {
       if (!getNewUserDefaults().registrationOpen) { shakeAuth('New access requests are closed by the admin.'); return; }
       document.getElementById('signInForm').classList.add('hidden');
@@ -1947,12 +1296,6 @@
       document.getElementById('signInForm').classList.remove('hidden');
       document.getElementById('authFeedback').innerText = '';
     }
-
-
-
-
-
-
 
     function toggleProfileDropdown(ev) {
       ev.stopPropagation();
@@ -1986,14 +1329,9 @@
 
     function getAllPartitionRecords() {
       const list = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && k.startsWith(PART_PREFIX)) {
-          try {
-            const norm = k.slice(PART_PREFIX.length);
-            const rec = JSON.parse(localStorage.getItem(k));
-            list.push({ norm, key: k, rec });
-          } catch (e) {}
+      for (const k of kvKeys()) {
+        if (k.startsWith(PART_PREFIX)) {
+          try { list.push({ norm: k.slice(PART_PREFIX.length), key: k, rec: JSON.parse(kvGet(k)) }); } catch (e) {}
         }
       }
       return list;
@@ -2044,7 +1382,6 @@
       return u8;
     }
 
-    // v2 packets store base64 (about 1.33x size). Old packets stored number arrays (about 3.5x) and still decrypt.
     async function encryptPacket(bytes, key) {
       const iv = crypto.getRandomValues(new Uint8Array(12));
       const buf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes);
@@ -2081,9 +1418,13 @@
     }
 
     async function ensureAdminEscrow(adminPwdIfNew = null) {
-      const raw = localStorage.getItem(ADMIN_RECORD_KEY);
-      if (raw) return JSON.parse(raw).publicKeyJwk;
+      const existing = kvGet(ADMIN_RECORD_KEY);
+      if (existing) return JSON.parse(existing).publicKeyJwk;
       if (!adminPwdIfNew) throw new Error('ADMIN_SETUP_PENDING');
+
+      await cloudFetchKey(ADMIN_RECORD_KEY); // make sure no other device just created it
+      const again = kvGet(ADMIN_RECORD_KEY);
+      if (again) return JSON.parse(again).publicKeyJwk;
 
       const pair = await crypto.subtle.generateKey({ name: 'RSA-OAEP', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['encrypt', 'decrypt']);
       const pubJwk = await crypto.subtle.exportKey('jwk', pair.publicKey);
@@ -2093,7 +1434,7 @@
       const encPriv = await encryptPacket(textEncoder.encode(JSON.stringify(privJwk)), kek);
       const recoveryKey = genRecoveryKey();
       const recovery = await wrapRecovery(privJwk, recoveryKey);
-      localStorage.setItem(ADMIN_RECORD_KEY, JSON.stringify({ adminUser: ADMIN_ID, salt: Array.from(salt), iters: PBKDF2_ITERS_NEW, encPrivKey: encPriv, publicKeyJwk: pubJwk, recovery }));
+      await kvSetNow(ADMIN_RECORD_KEY, JSON.stringify({ adminUser: ADMIN_ID, salt: Array.from(salt), iters: PBKDF2_ITERS_NEW, encPrivKey: encPriv, publicKeyJwk: pubJwk, recovery }));
       pendingRecoveryKey = recoveryKey;
       return pubJwk;
     }
@@ -2107,45 +1448,6 @@
       return { salt: Array.from(salt), iters: PBKDF2_ITERS_NEW, userWrappedDEK: userSealed, adminWrappedDEK: Array.from(new Uint8Array(adminSealedBuf)) };
     }
 
-    let dbPromise = null;
-    function openStore() {
-      if (dbPromise) return dbPromise;
-      dbPromise = new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(STORE_NAME)) req.result.createObjectStore(STORE_NAME, { keyPath: 'id' }); };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => { dbPromise = null; reject(req.error); };
-      });
-      return dbPromise;
-    }
-
-    async function writeBinaryChunk(id, iv, cipherBuf) {
-      const db = await openStore();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).put({ id, iv, cipherBuf });
-        tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error);
-      });
-    }
-
-    async function readBinaryChunk(id) {
-      const db = await openStore();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const req = tx.objectStore(STORE_NAME).get(id);
-        req.onsuccess = () => resolve(req.result || null); req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function removeBinaryChunk(id) {
-      const db = await openStore();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).delete(id);
-        tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error);
-      });
-    }
-
     async function submitSignIn() {
       const rawUser = document.getElementById('loginUser').value.trim(), pass = document.getElementById('loginPass').value, btn = document.getElementById('signInSubmitBtn');
       if (!rawUser || !pass) { shakeAuth('Enter both username and password.'); return; }
@@ -2154,6 +1456,7 @@
       const wait = throttleWait(norm);
       if (wait > 0) { shakeAuth(`Too many wrong attempts. Try again in ${fmtWait(wait)}.`); btn.innerText = 'Open Database'; btn.disabled = false; return; }
       try {
+        await refreshCloud();
         if (norm === ADMIN_ID) await signInAsAdmin(pass);
         else await signInAsUser(norm, rawUser, pass);
         throttleReset(norm);
@@ -2180,10 +1483,12 @@
       const norm = rawUser.toLowerCase();
       if (norm === ADMIN_ID) { shakeAuth('Reserved username.'); return; }
       const key = PART_PREFIX + norm;
-      if (localStorage.getItem(key)) { shakeAuth(`Username "${rawUser}" already exists.`); return; }
 
       btn.innerText = 'Sending request...'; btn.disabled = true;
       try {
+        await refreshCloud();
+        if (!getNewUserDefaults().registrationOpen) { shakeAuth('New access requests are closed by the admin.'); return; }
+        if (kvGet(key)) { shakeAuth(`Username "${rawUser}" already exists.`); return; }
         const pubJwk = await ensureAdminEscrow();
         const rawKey = crypto.getRandomValues(new Uint8Array(32));
         const aesKey = await crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['encrypt', 'decrypt']);
@@ -2192,24 +1497,27 @@
         const wrappers = await sealKeys(rawKey, norm, pass, pubJwk);
         const d = getNewUserDefaults();
 
-        localStorage.setItem(key, JSON.stringify({
-          partition: rawUser, fullName, dob, status: 'pending', requestNote: note, requestedAt: new Date().toISOString(),
+        await kvSetNow(key, JSON.stringify({
+          partition: rawUser, fullName, dob, status: 'pending', requestNote: note, requestedAt: new Date().toISOString(), rev: 0,
           verifyMethod: 'Awaiting admin approval', visibleOnLogin: d.showOnLogin, hideOnLockScreen: false,
           permissions: d.permissions, quotaMB: d.quotaMB, updatedAt: new Date().toLocaleString(), ...wrappers, content: encContent
         }));
         ['regFullName', 'regDob', 'regUsername', 'regPassword', 'regPassword2', 'regNote'].forEach(id => { document.getElementById(id).value = ''; });
         updateRegPwdMeter(); backToSignInForm(); renderLoginChips();
         authSuccess('Request sent! An admin must approve your account before you can sign in.');
-      } catch (e) { shakeAuth(e && e.message === 'ADMIN_SETUP_PENDING' ? 'Setup pending: admin.ocean must sign in once to set the admin password before requests can be sent.' : 'Could not send your request.'); }
+      } catch (e) {
+        if (e && e.message === 'ADMIN_SETUP_PENDING') shakeAuth('Setup pending: admin.ocean must sign in once to set the admin password before requests can be sent.');
+        else shakeAuth(e && e.cloud ? e.message : 'Could not send your request.');
+      }
       finally { btn.innerText = 'Send Access Request'; btn.disabled = false; }
     }
 
     async function signInAsAdmin(pass) {
-      let raw = localStorage.getItem(ADMIN_RECORD_KEY);
+      let raw = kvGet(ADMIN_RECORD_KEY);
       if (!raw) {
         const issue = passwordIssue(pass);
         if (issue) throw new Error('First admin sign-in sets the admin password. ' + issue);
-        await ensureAdminEscrow(pass); raw = localStorage.getItem(ADMIN_RECORD_KEY);
+        await ensureAdminEscrow(pass); raw = kvGet(ADMIN_RECORD_KEY);
       }
       const rec = JSON.parse(raw);
       let privJwk;
@@ -2232,7 +1540,7 @@
         pendingRecoveryKey = genRecoveryKey();
         rec.recovery = await wrapRecovery(privJwk, pendingRecoveryKey); dirty = true;
       }
-      if (dirty) localStorage.setItem(ADMIN_RECORD_KEY, JSON.stringify(rec));
+      if (dirty) kvSet(ADMIN_RECORD_KEY, JSON.stringify(rec));
 
       cycleUrlHash('admin'); enterAdmin();
       { const np = getAllPartitionRecords().filter(e => e.rec.status === 'pending').length; if (np) toast(`${np} access request${np > 1 ? 's are' : ' is'} waiting for approval.`, 'warn', 5000); }
@@ -2257,7 +1565,7 @@
 
     async function signInAsUser(norm, displayUser, pass) {
       const key = PART_PREFIX + norm;
-      const raw = localStorage.getItem(key);
+      const raw = kvGet(key);
       if (!raw) throw new Error('User not found.');
       const rec = JSON.parse(raw);
       if (rec.status !== 'pending' && rec.visibleOnLogin !== true) throw new Error('Disabled by Admin');
@@ -2272,8 +1580,8 @@
       const aesKey = await crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['encrypt', 'decrypt']);
       const plain = await decryptPacket(rec.content, aesKey);
       activeUsername = norm; activeRawKey = rawKey; activeAesKey = aesKey;
-      activePartitionRecord = rec; vaultData = parseVaultPayload(textDecoder.decode(plain));
-      currentFolderId = 'root'; directConverterFile = null; revealedPasswords.clear();
+      activePartitionRecord = rec; activeRev = rec.rev || 0; vaultData = parseVaultPayload(textDecoder.decode(plain));
+      currentFolderId = 'root'; directConverterFile = null; convCache = { id: '', blob: null }; revealedPasswords.clear();
       cycleUrlHash('node'); enterWorkspace(rec);
       upgradeUserKdf(norm, pass, rawKey, rec);
     }
@@ -2281,11 +1589,11 @@
     async function upgradeUserKdf(norm, pass, rawKey, rec) {
       if ((rec.iters || 0) >= PBKDF2_ITERS_NEW) return;
       try {
-        const adm = JSON.parse(localStorage.getItem(ADMIN_RECORD_KEY) || 'null');
+        const adm = JSON.parse(kvGet(ADMIN_RECORD_KEY) || 'null');
         if (!adm) return;
         const w = await sealKeys(rawKey, norm, pass, adm.publicKeyJwk);
-        rec.salt = w.salt; rec.iters = w.iters; rec.userWrappedDEK = w.userWrappedDEK; rec.adminWrappedDEK = w.adminWrappedDEK;
-        localStorage.setItem(PART_PREFIX + norm, JSON.stringify(rec));
+        const latest = await updateRecord(PART_PREFIX + norm, r => { r.salt = w.salt; r.iters = w.iters; r.userWrappedDEK = w.userWrappedDEK; r.adminWrappedDEK = w.adminWrappedDEK; });
+        if (activeUsername === norm) activePartitionRecord = latest;
       } catch (e) { /* silent: upgrade is best-effort */ }
     }
 
@@ -2361,15 +1669,33 @@
       document.getElementById('count-expenses').innerText = vaultData.expenses.length;
     }
 
+    // Saves the whole (encrypted) vault online. Returns true on success.
     async function saveVault(msg = 'Saved & encrypted.') {
       const key = PART_PREFIX + activeUsername;
-      const rec = activePartitionRecord || JSON.parse(localStorage.getItem(key));
-      rec.content = await encryptPacket(textEncoder.encode(JSON.stringify(vaultData)), activeAesKey);
-      rec.updatedAt = new Date().toLocaleString();
-      activePartitionRecord = rec;
-      localStorage.setItem(key, JSON.stringify(rec));
+      let latestRaw = null;
+      let ok = false;
+      try {
+        await cloudFetchKey(key);
+        latestRaw = kvGet(key);
+        if (!latestRaw) throw cloudError('This account no longer exists online.');
+        const latest = JSON.parse(latestRaw);
+        if ((latest.rev || 0) !== activeRev) {
+          setFeedback('workspaceFeedback', 'This account was changed on another device. Your last change was NOT saved. Log out and sign in again to load the latest data.', true);
+        } else {
+          latest.content = await encryptPacket(textEncoder.encode(JSON.stringify(vaultData)), activeAesKey);
+          latest.rev = activeRev + 1;
+          latest.updatedAt = new Date().toLocaleString();
+          await kvSetNow(key, JSON.stringify(latest));
+          activePartitionRecord = latest; activeRev = latest.rev;
+          ok = true;
+        }
+      } catch (e) {
+        if (latestRaw) kvCache.set(key, latestRaw);
+        setFeedback('workspaceFeedback', (e && e.cloud ? e.message : 'Save failed.') + ' Your last change is not saved online yet.', true);
+      }
       updateSidebarCounters(); updateDriveQuotaBar(); populateConverterSourceList();
-      if (msg) setFeedback('workspaceFeedback', msg);
+      if (ok && msg) setFeedback('workspaceFeedback', msg);
+      return ok;
     }
 
     function refreshAllSections() {
@@ -2562,22 +1888,32 @@
 
     async function ingestFileEntries(entries) {
       { const q = currentQuotaBytes(); if (q) { const inc = entries.reduce((a, e) => a + (e.file.size || 0), 0); if (usedBytes() + inc > q) { setFeedback('workspaceFeedback', `Storage limit reached (${fmtSize(q)}). Ask the admin to raise your limit.`, true); return; } } }
+      let done = 0, failMsg = '';
       for (let i = 0; i < entries.length; i++) {
         const { file, targetFolderId } = entries[i];
         const fileId = `${activeUsername}_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}`;
-        setUploadProgress(true, `Reading "${file.name}" (${i + 1}/${entries.length})...`, 2);
-        await nextTick();
         const count = Math.ceil(file.size / PART_SIZE) || 1;
-        for (let c = 0; c < count; c++) {
-          const { iv, cipherBuf } = await encryptBinaryChunk(new Uint8Array(await file.slice(c * PART_SIZE, Math.min((c + 1) * PART_SIZE, file.size)).arrayBuffer()), activeAesKey);
-          await writeBinaryChunk(`${fileId}_p${c}`, iv, cipherBuf);
-          setUploadProgress(true, `Encrypting "${file.name}" (${i + 1}/${entries.length})`, ((c + 1) / count) * 100);
-          if (c % 2 === 1) await nextTick();
+        let written = 0;
+        try {
+          setUploadProgress(true, `Reading "${file.name}" (${i + 1}/${entries.length})...`, 2);
+          await nextTick();
+          for (let c = 0; c < count; c++) {
+            const { iv, cipherBuf } = await encryptBinaryChunk(new Uint8Array(await file.slice(c * PART_SIZE, Math.min((c + 1) * PART_SIZE, file.size)).arrayBuffer()), activeAesKey);
+            await writeBinaryChunk(`${fileId}_p${c}`, iv, cipherBuf);
+            written++;
+            setUploadProgress(true, `Uploading "${file.name}" (${i + 1}/${entries.length})`, ((c + 1) / count) * 100);
+            if (c % 2 === 1) await nextTick();
+          }
+        } catch (e) {
+          await removeBinaryChunks(Array.from({ length: written }, (_, c) => `${fileId}_p${c}`));
+          failMsg = `Upload failed for "${file.name}": ${e.message || 'network error'}`;
+          break;
         }
         vaultData.files.unshift({ id: fileId, folderId: targetFolderId || 'root', name: file.name, mime: file.type || 'application/octet-stream', size: file.size, parts: count, starred: false, hidden: false, lockSalt: null, lockHashHex: null, created: new Date().toLocaleString() });
+        done++;
       }
-      setUploadProgress(true, 'Done', 100);
-      await saveVault(`${entries.length} item(s) saved and encrypted.`);
+      if (done) { setUploadProgress(true, 'Saving...', 100); await saveVault(`${done} item(s) saved and encrypted online.`); }
+      if (failMsg) setFeedback('workspaceFeedback', failMsg, true);
       setTimeout(() => setUploadProgress(false), 650);
       renderDatabaseSection();
     }
@@ -2642,7 +1978,10 @@
       if (srcId === '__DIRECT__' && directConverterFile) return { blob: directConverterFile, name: directConverterFile.name, mime: directConverterFile.type || 'application/octet-stream' };
       const meta = vaultData.files.find(f => f.id === srcId);
       if (!meta) return null;
-      return { blob: await assembleDecryptedBlob(meta), name: meta.name, mime: meta.mime || 'application/octet-stream' };
+      if (convCache.id === srcId && convCache.blob) return { blob: convCache.blob, name: meta.name, mime: meta.mime || 'application/octet-stream' };
+      const blob = await assembleDecryptedBlob(meta);
+      if (meta.size <= 20 * 1048576) convCache = { id: srcId, blob };
+      return { blob, name: meta.name, mime: meta.mime || 'application/octet-stream' };
     }
 
     async function convertBlobToExtension(sourceBlob, sourceMime, targetExt) {
@@ -2687,7 +2026,14 @@
     async function updateConverterLivePreview() {
       const seq = ++convPreviewSeq, box = document.getElementById('convLivePreview');
       if (!box) return;
-      const src = await getSourceBlobForConverter();
+      const selId = document.getElementById('convSourceSelect')?.value;
+      if (selId && selId !== '__DIRECT__') {
+        const m = vaultData.files.find(f => f.id === selId);
+        if (m && m.size > 20 * 1048576 && convCache.id !== selId) { box.innerText = `Source: ${m.name} (${fmtSize(m.size)})\nLarge file: live preview is skipped to save download data. Use Save to Drive or Download.`; return; }
+      }
+      box.innerText = 'Loading preview...';
+      let src;
+      try { src = await getSourceBlobForConverter(); } catch (e) { if (seq === convPreviewSeq) box.innerText = 'Could not download the source file. Check your connection.'; return; }
       if (seq !== convPreviewSeq) return;
       const ext = getSelectedTargetExtension(), outName = (document.getElementById('convOutputName')?.value || '').trim() || `output.${ext}`;
       if (!src) { box.innerText = 'No source file selected.'; return; }
@@ -2700,7 +2046,8 @@
 
     async function runRealTimeConvert(saveToDrive) {
       if (!activePermissions.converter) return;
-      const src = await getSourceBlobForConverter();
+      let src;
+      try { src = await getSourceBlobForConverter(); } catch (e) { setFeedback('workspaceFeedback', 'Could not download the source file. Check your connection.', true); return; }
       if (!src) { setFeedback('workspaceFeedback', 'Select a source file first.', true); return; }
       const ext = getSelectedTargetExtension();
       let outName = (document.getElementById('convOutputName')?.value || '').trim() || `${src.name.replace(/\.[^.]+$/, '') || 'converted'}.${ext}`;
@@ -2711,9 +2058,16 @@
         { const q = currentQuotaBytes(); if (q && usedBytes() + blob.size > q) { setFeedback('workspaceFeedback', `Storage limit reached (${fmtSize(q)}). Ask the admin to raise your limit.`, true); return; } }
         const fileId = `${activeUsername}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
         const bytes = new Uint8Array(await blob.arrayBuffer()), count = Math.ceil(bytes.length / PART_SIZE) || 1;
-        for (let c = 0; c < count; c++) {
-          const { iv, cipherBuf } = await encryptBinaryChunk(bytes.subarray(c * PART_SIZE, Math.min((c + 1) * PART_SIZE, bytes.length)), activeAesKey);
-          await writeBinaryChunk(`${fileId}_p${c}`, iv, cipherBuf);
+        let written = 0;
+        try {
+          for (let c = 0; c < count; c++) {
+            const { iv, cipherBuf } = await encryptBinaryChunk(bytes.subarray(c * PART_SIZE, Math.min((c + 1) * PART_SIZE, bytes.length)), activeAesKey);
+            await writeBinaryChunk(`${fileId}_p${c}`, iv, cipherBuf);
+            written++;
+          }
+        } catch (e) {
+          await removeBinaryChunks(Array.from({ length: written }, (_, c) => `${fileId}_p${c}`));
+          setFeedback('workspaceFeedback', `Upload failed: ${e.message || 'network error'}`, true); return;
         }
         vaultData.files.unshift({ id: fileId, folderId: currentFolderId, name: outName, mime, size: blob.size, parts: count, starred: false, hidden: false, lockSalt: null, lockHashHex: null, created: new Date().toLocaleString() });
         await saveVault(`Saved "${outName}" to Database Space.`); renderDatabaseSection();
@@ -2735,7 +2089,7 @@
       document.getElementById('modalFileMeta').innerText = `${fmtSize(meta.size)} • ${meta.mime || 'file'}`;
       document.getElementById('modalDownloadBtn').onclick = () => performFileDownload(fileId);
       if (modalBlobUrl) { URL.revokeObjectURL(modalBlobUrl); modalBlobUrl = null; }
-      bodyEl.innerHTML = `<span style="font-size:0.84rem; color:#93c5fd;">Decrypting...</span>`;
+      bodyEl.innerHTML = `<span style="font-size:0.84rem; color:#93c5fd;">Downloading &amp; decrypting...</span>`;
       modal.classList.remove('hidden');
 
       try {
@@ -2746,7 +2100,7 @@
         else if (mime === 'application/pdf' || /\.pdf$/i.test(lowerName)) { modalBlobUrl = URL.createObjectURL(blob); bodyEl.innerHTML = `<iframe src="${modalBlobUrl}"></iframe>`; }
         else if (mime.startsWith('text/') || mime.includes('json') || mime.includes('xml') || mime.includes('javascript') || /\.(txt|md|csv|json|xml|html|css|js|ts|py|java|c|cpp|sql|log|yaml|yml)$/i.test(lowerName)) { bodyEl.innerHTML = `<div class="media-viewer-text">${escHtml((await blob.text()).slice(0, 300000))}</div>`; }
         else { bodyEl.innerHTML = `<div style="text-align:center; color:var(--text-sub); font-size:0.84rem;"><strong>${escHtml(meta.name)}</strong><br>Use Download for this binary file format.</div>`; }
-      } catch (e) { bodyEl.innerHTML = `<span style="color:var(--rose);">Unable to decrypt file.</span>`; }
+      } catch (e) { bodyEl.innerHTML = `<span style="color:var(--rose);">Unable to download or decrypt this file. Check your connection.</span>`; }
     }
 
     function closeMediaViewerModal() {
@@ -2808,10 +2162,11 @@
       const meta = vaultData.files.find(f => f.id === fileId);
       if (!meta) return;
       try {
+        setFeedback('workspaceFeedback', `Downloading "${meta.name}"...`);
         const blob = await assembleDecryptedBlob(meta), url = URL.createObjectURL(blob), a = document.createElement('a');
         a.href = url; a.download = meta.name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
         setFeedback('workspaceFeedback', `Downloaded "${meta.name}".`);
-      } catch (e) { setFeedback('workspaceFeedback', 'Could not decrypt file.', true); }
+      } catch (e) { setFeedback('workspaceFeedback', 'Could not download or decrypt the file. Check your connection.', true); }
     }
 
     async function toggleStarItem(kind, id, ev) {
@@ -2858,17 +2213,22 @@
     }
 
     async function performDeleteItem(kind, id) {
+      const chunkIds = [];
       if (kind === 'folder') {
-        vaultData.folders = vaultData.folders.filter(f => f.id !== id);
-        for (const cf of vaultData.files.filter(f => f.folderId === id)) for (let c = 0; c < cf.parts; c++) await removeBinaryChunk(`${cf.id}_p${c}`);
-        vaultData.files = vaultData.files.filter(f => f.folderId !== id);
-        if (currentFolderId === id) currentFolderId = 'root';
+        const doomed = new Set([id]); let grew = true;
+        while (grew) { grew = false; for (const f of vaultData.folders) if (!doomed.has(f.id) && doomed.has(f.parentId)) { doomed.add(f.id); grew = true; } }
+        for (const cf of vaultData.files.filter(f => doomed.has(f.folderId))) for (let c = 0; c < cf.parts; c++) chunkIds.push(`${cf.id}_p${c}`);
+        vaultData.folders = vaultData.folders.filter(f => !doomed.has(f.id));
+        vaultData.files = vaultData.files.filter(f => !doomed.has(f.folderId));
+        if (doomed.has(currentFolderId)) currentFolderId = 'root';
       } else {
         const meta = vaultData.files.find(f => f.id === id);
-        if (meta) for (let c = 0; c < meta.parts; c++) await removeBinaryChunk(`${meta.id}_p${c}`);
+        if (meta) for (let c = 0; c < meta.parts; c++) chunkIds.push(`${meta.id}_p${c}`);
         vaultData.files = vaultData.files.filter(f => f.id !== id);
       }
-      await saveVault('Deleted.'); renderDatabaseSection();
+      const ok = await saveVault('Deleted.');
+      if (ok && chunkIds.length) await removeBinaryChunks(chunkIds);
+      renderDatabaseSection();
     }
 
     function getFileIconSymbol(file) {
@@ -3030,12 +2390,17 @@
       const nextPass = document.getElementById('userNewPwdField').value;
       if (!nextPass) { setFeedback('workspaceFeedback', 'Enter a new password.', true); return; }
       { const pi = passwordIssue(nextPass); if (pi) { setFeedback('workspaceFeedback', pi, true); return; } }
-      const key = PART_PREFIX + activeUsername, rec = activePartitionRecord || JSON.parse(localStorage.getItem(key)), adm = JSON.parse(localStorage.getItem(ADMIN_RECORD_KEY));
-      const wrappers = await sealKeys(activeRawKey, activeUsername, nextPass, adm.publicKeyJwk);
-      rec.salt = wrappers.salt; rec.iters = wrappers.iters; rec.userWrappedDEK = wrappers.userWrappedDEK; rec.adminWrappedDEK = wrappers.adminWrappedDEK; rec.updatedAt = new Date().toLocaleString();
-      activePartitionRecord = rec; localStorage.setItem(key, JSON.stringify(rec));
-      document.getElementById('userNewPwdField').value = ''; toggleDrawer('userChangePwdDrawer');
-      setFeedback('workspaceFeedback', 'Password updated.');
+      try {
+        const adm = JSON.parse(kvGet(ADMIN_RECORD_KEY) || 'null');
+        if (!adm) throw new Error('Admin record not found.');
+        const wrappers = await sealKeys(activeRawKey, activeUsername, nextPass, adm.publicKeyJwk);
+        const latest = await updateRecord(PART_PREFIX + activeUsername, rec => {
+          rec.salt = wrappers.salt; rec.iters = wrappers.iters; rec.userWrappedDEK = wrappers.userWrappedDEK; rec.adminWrappedDEK = wrappers.adminWrappedDEK; rec.updatedAt = new Date().toLocaleString();
+        });
+        activePartitionRecord = latest;
+        document.getElementById('userNewPwdField').value = ''; toggleDrawer('userChangePwdDrawer');
+        setFeedback('workspaceFeedback', 'Password updated.');
+      } catch (e) { setFeedback('workspaceFeedback', e && e.cloud ? e.message : 'Password change failed.', true); }
     }
 
     // Admin Console & Feature Permission Management
@@ -3060,7 +2425,6 @@
       const norm = name.toLowerCase();
       if (norm === ADMIN_ID) { setFeedback('adminFeedback', 'Reserved username.', true); return; }
       const key = PART_PREFIX + norm;
-      if (localStorage.getItem(key)) { setFeedback('adminFeedback', `"${name}" already exists.`, true); return; }
 
       const permissions = {
         database: document.getElementById('admPermDatabase').checked,
@@ -3070,13 +2434,17 @@
         expenses: document.getElementById('admPermExpenses').checked
       };
 
-      const rawKey = crypto.getRandomValues(new Uint8Array(32));
-      const aesKey = await crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['encrypt', 'decrypt']);
-      const emptyData = { folders: [], files: [], notes: [], passwords: [], expenses: [] };
-      const encContent = await encryptPacket(textEncoder.encode(JSON.stringify(emptyData)), aesKey);
-      const wrappers = await sealKeys(rawKey, norm, pass, adminRsaPubJwk);
+      try {
+        await cloudFetchKey(key);
+        if (kvGet(key)) { setFeedback('adminFeedback', `"${name}" already exists.`, true); return; }
+        const rawKey = crypto.getRandomValues(new Uint8Array(32));
+        const aesKey = await crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['encrypt', 'decrypt']);
+        const emptyData = { folders: [], files: [], notes: [], passwords: [], expenses: [] };
+        const encContent = await encryptPacket(textEncoder.encode(JSON.stringify(emptyData)), aesKey);
+        const wrappers = await sealKeys(rawKey, norm, pass, adminRsaPubJwk);
+        await kvSetNow(key, JSON.stringify({ partition: name, fullName, dob, verifyMethod: 'Admin Created', status: 'active', rev: 0, quotaMB: getNewUserDefaults().quotaMB, visibleOnLogin: visible, hideOnLockScreen: hideLock, permissions, updatedAt: new Date().toLocaleString(), ...wrappers, content: encContent }));
+      } catch (e) { setFeedback('adminFeedback', e && e.cloud ? e.message : 'Could not create the user.', true); return; }
 
-      localStorage.setItem(key, JSON.stringify({ partition: name, fullName, dob, verifyMethod: 'Admin Created', status: 'active', quotaMB: getNewUserDefaults().quotaMB, visibleOnLogin: visible, hideOnLockScreen: hideLock, permissions, updatedAt: new Date().toLocaleString(), ...wrappers, content: encContent }));
       document.getElementById('admNewFullName').value = ''; document.getElementById('admNewDob').value = ''; document.getElementById('admNewName').value = ''; document.getElementById('admNewPass').value = '';
       document.getElementById('admNewVisible').checked = true; document.getElementById('admNewHideLock').checked = false;
       FEATURE_KEYS.forEach(f => {
@@ -3095,20 +2463,32 @@
       if (curRow) { const isOpen = openedUserRow === norm; curRow.querySelector('.admin-user-body')?.classList.toggle('hidden', !isOpen); const t = curRow.querySelector('.expand-hint'); if (t) t.innerText = isOpen ? '▲ Hide' : '▼ Options'; }
     }
 
-    function flipUserFeaturePermission(norm, featureId, ev) {
-      ev.stopPropagation();
-      const key = PART_PREFIX + norm;
-      const rec = JSON.parse(localStorage.getItem(key));
-      const perms = normalizePermissions(rec.permissions);
-      perms[featureId] = !perms[featureId];
-      rec.permissions = perms;
-      localStorage.setItem(key, JSON.stringify(rec));
-      renderAdminList();
-      setFeedback('adminFeedback', `Updated ${featureId} permission for ${norm}.`);
+    // Changes one user's record safely (always on top of the newest online copy)
+    async function adminUpdate(norm, mutate, okMsg) {
+      try { await updateRecord(PART_PREFIX + norm, mutate); }
+      catch (e) { setFeedback('adminFeedback', (e && e.message) || 'Update failed.', true); return false; }
+      renderAdminList(); if (okMsg) setFeedback('adminFeedback', okMsg);
+      return true;
     }
 
-    function flipLoginVisibility(norm, ev) { ev.stopPropagation(); const key = PART_PREFIX + norm; const rec = JSON.parse(localStorage.getItem(key)); rec.visibleOnLogin = !rec.visibleOnLogin; localStorage.setItem(key, JSON.stringify(rec)); renderAdminList(); setFeedback('adminFeedback', rec.visibleOnLogin ? 'Enabled on Login Page.' : 'Disabled on Login Page.'); }
-    function flipLockScreenVisibility(norm, ev) { ev.stopPropagation(); const key = PART_PREFIX + norm; const rec = JSON.parse(localStorage.getItem(key)); rec.hideOnLockScreen = !rec.hideOnLockScreen; localStorage.setItem(key, JSON.stringify(rec)); renderAdminList(); setFeedback('adminFeedback', rec.hideOnLockScreen ? 'Hidden on Lock Screen.' : 'Shown on Lock Screen.'); }
+    async function flipUserFeaturePermission(norm, featureId, ev) {
+      ev.stopPropagation();
+      await adminUpdate(norm, rec => { const perms = normalizePermissions(rec.permissions); perms[featureId] = !perms[featureId]; rec.permissions = perms; }, `Updated ${featureId} permission for ${norm}.`);
+    }
+
+    async function flipLoginVisibility(norm, ev) {
+      ev.stopPropagation();
+      let now = false;
+      const ok = await adminUpdate(norm, rec => { rec.visibleOnLogin = !rec.visibleOnLogin; now = rec.visibleOnLogin; });
+      if (ok) setFeedback('adminFeedback', now ? 'Enabled on Login Page.' : 'Disabled on Login Page.');
+    }
+
+    async function flipLockScreenVisibility(norm, ev) {
+      ev.stopPropagation();
+      let now = false;
+      const ok = await adminUpdate(norm, rec => { rec.hideOnLockScreen = !rec.hideOnLockScreen; now = rec.hideOnLockScreen; });
+      if (ok) setFeedback('adminFeedback', now ? 'Hidden on Lock Screen.' : 'Shown on Lock Screen.');
+    }
 
     function renderAdminList() {
       const all = getAllPartitionRecords();
@@ -3179,14 +2559,16 @@
 
     async function adminInspectPartition(norm) {
       try {
-        const rec = JSON.parse(localStorage.getItem(PART_PREFIX + norm));
+        const key = PART_PREFIX + norm;
+        await cloudFetchKey(key);
+        const rec = JSON.parse(kvGet(key));
         const rawKey = new Uint8Array(await crypto.subtle.decrypt({ name: 'RSA-OAEP' }, adminRsaPriv, new Uint8Array(rec.adminWrappedDEK)));
         const aesKey = await crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['encrypt', 'decrypt']);
         const plain = await decryptPacket(rec.content, aesKey);
-        activeUsername = norm; activeRawKey = rawKey; activeAesKey = aesKey; activePartitionRecord = rec;
-        vaultData = parseVaultPayload(textDecoder.decode(plain)); currentFolderId = 'root'; directConverterFile = null; revealedPasswords.clear();
+        activeUsername = norm; activeRawKey = rawKey; activeAesKey = aesKey; activePartitionRecord = rec; activeRev = rec.rev || 0;
+        vaultData = parseVaultPayload(textDecoder.decode(plain)); currentFolderId = 'root'; directConverterFile = null; convCache = { id: '', blob: null }; revealedPasswords.clear();
         cycleUrlHash('node'); enterWorkspace(rec);
-      } catch (e) { setFeedback('adminFeedback', 'Unable to decrypt user partition.', true); }
+      } catch (e) { setFeedback('adminFeedback', e && e.cloud ? e.message : 'Unable to decrypt user partition.', true); }
     }
 
     function adminBeginReset(norm, title) {
@@ -3202,21 +2584,17 @@
       if (!nextPass || !pendingResetUser) { setFeedback('adminFeedback', 'Enter a new password.', true); return; }
       { const pi = passwordIssue(nextPass); if (pi) { setFeedback('adminFeedback', pi, true); return; } }
       try {
-        const key = PART_PREFIX + pendingResetUser, rec = JSON.parse(localStorage.getItem(key));
-        const rawKey = new Uint8Array(await crypto.subtle.decrypt({ name: 'RSA-OAEP' }, adminRsaPriv, new Uint8Array(rec.adminWrappedDEK)));
-        const wrappers = await sealKeys(rawKey, pendingResetUser, nextPass, adminRsaPubJwk);
-        rec.salt = wrappers.salt; rec.iters = wrappers.iters; rec.userWrappedDEK = wrappers.userWrappedDEK; rec.adminWrappedDEK = wrappers.adminWrappedDEK; rec.updatedAt = new Date().toLocaleString();
-        localStorage.setItem(key, JSON.stringify(rec));
+        await updateRecord(PART_PREFIX + pendingResetUser, async rec => {
+          const rawKey = new Uint8Array(await crypto.subtle.decrypt({ name: 'RSA-OAEP' }, adminRsaPriv, new Uint8Array(rec.adminWrappedDEK)));
+          const wrappers = await sealKeys(rawKey, pendingResetUser, nextPass, adminRsaPubJwk);
+          rec.salt = wrappers.salt; rec.iters = wrappers.iters; rec.userWrappedDEK = wrappers.userWrappedDEK; rec.adminWrappedDEK = wrappers.adminWrappedDEK; rec.updatedAt = new Date().toLocaleString();
+        });
         toggleDrawer('adminResetDrawer'); renderAdminList();
         setFeedback('adminFeedback', 'User password updated.');
-      } catch (e) { setFeedback('adminFeedback', 'Password reset failed.', true); }
+      } catch (e) { setFeedback('adminFeedback', e && e.cloud ? e.message : 'Password reset failed.', true); }
     }
 
-
-
-
     // ---------- UI helpers: theme, toast, avatar ----------
-    const THEME_KEY = 'team_ocean_theme_v1';
     function applyTheme(t) {
       document.documentElement.setAttribute('data-theme', t);
       const b = document.getElementById('themeToggle'); if (b) b.innerText = t === 'light' ? '☾' : '☀';
@@ -3259,7 +2637,6 @@
     }
 
     // ---------- access presets, defaults, quota ----------
-    const DEFAULTS_KEY = 'team_ocean_defaults_v1';
     const PRESETS = {
       full: { label: 'Full access', features: ['database', 'notes', 'converter', 'passwords', 'expenses'] },
       standard: { label: 'Standard (Files, Notes, Converter)', features: ['database', 'notes', 'converter'] },
@@ -3275,7 +2652,7 @@
       return opts.map(([v, l]) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${l}</option>`).join('');
     }
     function getNewUserDefaults() {
-      let d = {}; try { d = JSON.parse(localStorage.getItem(DEFAULTS_KEY) || '{}') || {}; } catch (e) {}
+      let d = {}; try { d = JSON.parse(kvGet(DEFAULTS_KEY) || '{}') || {}; } catch (e) {}
       const hasPerms = d.permissions && typeof d.permissions === 'object' && Object.keys(d.permissions).length;
       return { permissions: hasPerms ? normalizePermissions(d.permissions) : presetPerms('standard'), quotaMB: typeof d.quotaMB === 'number' ? d.quotaMB : 500, showOnLogin: d.showOnLogin !== false, registrationOpen: d.registrationOpen !== false };
     }
@@ -3294,12 +2671,12 @@
     function readDefaultsPerms() { const o = {}; FEATURE_KEYS.forEach(f => { o[f.id] = document.getElementById('def-' + f.id)?.checked === true; }); return o; }
     function syncDefaultsPreset() { document.getElementById('defPreset').value = matchPreset(readDefaultsPerms()); }
     function applyDefaultsPreset(id) { if (id === 'custom') return; const p = presetPerms(id); FEATURE_KEYS.forEach(f => { const c = document.getElementById('def-' + f.id); if (c) c.checked = p[f.id]; }); }
-    function saveAdminDefaults() {
+    async function saveAdminDefaults() {
       const perms = readDefaultsPerms();
       if (!FEATURE_KEYS.some(f => perms[f.id])) { setFeedback('adminFeedback', 'Select at least one feature.', true); return; }
       try {
-        localStorage.setItem(DEFAULTS_KEY, JSON.stringify({ permissions: perms, quotaMB: Number(document.getElementById('defQuota').value), showOnLogin: document.getElementById('defShowLogin').checked, registrationOpen: document.getElementById('defRegOpen').checked }));
-      } catch (e) { setFeedback('adminFeedback', 'Could not save defaults.', true); return; }
+        await kvSetNow(DEFAULTS_KEY, JSON.stringify({ permissions: perms, quotaMB: Number(document.getElementById('defQuota').value), showOnLogin: document.getElementById('defShowLogin').checked, registrationOpen: document.getElementById('defRegOpen').checked }));
+      } catch (e) { setFeedback('adminFeedback', e && e.cloud ? e.message : 'Could not save defaults.', true); return; }
       toggleDrawer('adminDefaultsDrawer'); pendingSig = ''; renderAdminList(); applyRegistrationState();
       setFeedback('adminFeedback', 'Default access saved.');
     }
@@ -3352,36 +2729,39 @@
     function pendingApplyPreset(norm, id) { if (id === 'custom') return; const sel = document.getElementById('pp-' + norm); if (sel) sel.value = id; const p = presetPerms(id); FEATURE_KEYS.forEach(f => { const c = document.getElementById(`pf-${norm}-${f.id}`); if (c) c.checked = p[f.id]; }); }
     function pendingSyncPreset(norm) { const sel = document.getElementById('pp-' + norm); if (sel) sel.value = matchPreset(pendingReadPerms(norm)); }
 
-    function approveRecord(norm, perms, quotaMB, showOnLogin) {
-      const key = PART_PREFIX + norm, rec = JSON.parse(localStorage.getItem(key) || 'null');
-      if (!rec || rec.status !== 'pending') return false;
-      rec.permissions = perms; rec.quotaMB = quotaMB; rec.visibleOnLogin = showOnLogin; rec.status = 'active';
-      rec.verifyMethod = 'Approved by admin'; rec.approvedAt = new Date().toISOString(); rec.updatedAt = new Date().toLocaleString();
-      localStorage.setItem(key, JSON.stringify(rec)); return true;
+    async function approveRecord(norm, perms, quotaMB, showOnLogin) {
+      try {
+        await updateRecord(PART_PREFIX + norm, rec => {
+          if (rec.status !== 'pending') throw new Error('Request is no longer pending.');
+          rec.permissions = perms; rec.quotaMB = quotaMB; rec.visibleOnLogin = showOnLogin; rec.status = 'active';
+          rec.verifyMethod = 'Approved by admin'; rec.approvedAt = new Date().toISOString(); rec.updatedAt = new Date().toLocaleString();
+        });
+        return true;
+      } catch (e) { setFeedback('adminFeedback', (e && e.message) || 'Approval failed.', true); return false; }
     }
-    function adminApprovePending(norm) {
+    async function adminApprovePending(norm) {
       const perms = pendingReadPerms(norm);
       if (!FEATURE_KEYS.some(f => perms[f.id])) { setFeedback('adminFeedback', 'Select at least one feature before approving.', true); return; }
       const q = Number(document.getElementById('pq-' + norm)?.value), vis = document.getElementById('pv-' + norm)?.checked !== false;
-      if (approveRecord(norm, perms, isNaN(q) ? 500 : q, vis)) { pendingSig = ''; renderAdminList(); setFeedback('adminFeedback', `Approved ${norm}. They can sign in now.`); }
+      if (await approveRecord(norm, perms, isNaN(q) ? 500 : q, vis)) { pendingSig = ''; renderAdminList(); setFeedback('adminFeedback', `Approved ${norm}. They can sign in now.`); }
     }
-    function adminRejectPending(norm) {
+    async function adminRejectPending(norm) {
       if (!confirm(`Reject and delete the request from "${norm}"?`)) return;
-      localStorage.removeItem(PART_PREFIX + norm); pendingSig = ''; renderAdminList(); setFeedback('adminFeedback', `Request from ${norm} rejected.`);
+      try { await kvRemoveNow(PART_PREFIX + norm); }
+      catch (e) { setFeedback('adminFeedback', e.message, true); return; }
+      pendingSig = ''; renderAdminList(); setFeedback('adminFeedback', `Request from ${norm} rejected.`);
     }
-    function adminApproveAllDefaults() {
+    async function adminApproveAllDefaults() {
       const d = getNewUserDefaults(); let n = 0;
-      getAllPartitionRecords().filter(e => e.rec.status === 'pending').forEach(e => { if (approveRecord(e.norm, d.permissions, d.quotaMB, d.showOnLogin)) n++; });
+      for (const e of getAllPartitionRecords().filter(x => x.rec.status === 'pending')) { if (await approveRecord(e.norm, d.permissions, d.quotaMB, d.showOnLogin)) n++; }
       pendingSig = ''; renderAdminList(); setFeedback('adminFeedback', `${n} request(s) approved with default access.`);
     }
-    function adminApplyPreset(norm, id) {
+    async function adminApplyPreset(norm, id) {
       if (id === 'custom') return;
-      const key = PART_PREFIX + norm, rec = JSON.parse(localStorage.getItem(key)); rec.permissions = presetPerms(id); localStorage.setItem(key, JSON.stringify(rec));
-      renderAdminList(); setFeedback('adminFeedback', `${PRESETS[id].label} applied to ${norm}.`);
+      await adminUpdate(norm, rec => { rec.permissions = presetPerms(id); }, `${PRESETS[id].label} applied to ${norm}.`);
     }
-    function adminSetUserQuota(norm, v) {
-      const key = PART_PREFIX + norm, rec = JSON.parse(localStorage.getItem(key)); rec.quotaMB = Number(v); localStorage.setItem(key, JSON.stringify(rec));
-      renderAdminList(); setFeedback('adminFeedback', `Storage limit updated for ${norm}.`);
+    async function adminSetUserQuota(norm, v) {
+      await adminUpdate(norm, rec => { rec.quotaMB = Number(v); }, `Storage limit updated for ${norm}.`);
     }
 
     // ---------- password quality ----------
@@ -3399,7 +2779,7 @@
       return { pct: Math.round(sc / 6 * 100), label: tiers[sc][0], color: tiers[sc][1] };
     }
 
-    // ---------- brute-force throttle (per username, stored locally) ----------
+    // ---------- brute-force throttle (per username, stored in this browser) ----------
     function throttleRead() { try { return JSON.parse(localStorage.getItem(THROTTLE_KEY) || '{}'); } catch (e) { return {}; } }
     function throttleWrite(o) { try { localStorage.setItem(THROTTLE_KEY, JSON.stringify(o)); } catch (e) {} }
     function throttleWait(id) { const e = throttleRead()[id]; return e && e.until > Date.now() ? Math.ceil((e.until - Date.now()) / 1000) : 0; }
@@ -3486,7 +2866,8 @@
       const wait = throttleWait(ADMIN_ID);
       if (wait > 0) { setFeedback('adminFeedback', `Too many wrong attempts. Try again in ${fmtWait(wait)}.`, true); return; }
       try {
-        const rec = JSON.parse(localStorage.getItem(ADMIN_RECORD_KEY) || 'null');
+        await cloudFetchKey(ADMIN_RECORD_KEY);
+        const rec = JSON.parse(kvGet(ADMIN_RECORD_KEY) || 'null');
         if (!rec) throw new Error('Admin record not found.');
         let privJwk;
         try {
@@ -3501,11 +2882,11 @@
         rec.salt = Array.from(newSalt); rec.iters = PBKDF2_ITERS_NEW;
         rec.recovery = await wrapRecovery(privJwk, recoveryKey);
         rec.updatedAt = new Date().toLocaleString();
-        localStorage.setItem(ADMIN_RECORD_KEY, JSON.stringify(rec));
+        await kvSetNow(ADMIN_RECORD_KEY, JSON.stringify(rec));
         closeAdminChangePwd();
         showRecoveryKey(recoveryKey);
         setFeedback('adminFeedback', 'Admin password changed. Save your NEW Recovery Key below.');
-      } catch (e) { setFeedback('adminFeedback', 'Admin password change failed.', true); }
+      } catch (e) { setFeedback('adminFeedback', e && e.cloud ? e.message : 'Admin password change failed.', true); }
     }
 
     // ---------- admin: reset with recovery key (from login screen) ----------
@@ -3518,8 +2899,9 @@
       const wait = throttleWait('recovery');
       if (wait > 0) { shakeAuth(`Too many wrong attempts. Try again in ${fmtWait(wait)}.`); return; }
       try {
-        const rec = JSON.parse(localStorage.getItem(ADMIN_RECORD_KEY) || 'null');
-        if (!rec || !rec.recovery) { shakeAuth('No recovery key exists in this browser.'); return; }
+        await refreshCloud();
+        const rec = JSON.parse(kvGet(ADMIN_RECORD_KEY) || 'null');
+        if (!rec || !rec.recovery) { shakeAuth('No recovery key exists in the online database.'); return; }
         let privJwk;
         try {
           const kek = await pbkdf2AesKey('recovery', keyIn, new Uint8Array(rec.recovery.salt), rec.recovery.iters || PBKDF2_ITERS_NEW);
@@ -3533,26 +2915,40 @@
         rec.salt = Array.from(salt); rec.iters = PBKDF2_ITERS_NEW;
         rec.recovery = await wrapRecovery(privJwk, newKey);
         rec.updatedAt = new Date().toLocaleString();
-        localStorage.setItem(ADMIN_RECORD_KEY, JSON.stringify(rec));
+        await kvSetNow(ADMIN_RECORD_KEY, JSON.stringify(rec));
         adminRsaPriv = await crypto.subtle.importKey('jwk', privJwk, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['decrypt']);
         adminRsaPubJwk = rec.publicKeyJwk;
         ['recKeyInput', 'recNewPwd', 'recNewPwd2'].forEach(id => { document.getElementById(id).value = ''; });
         document.getElementById('adminRecoverDrawer').classList.add('hidden');
         cycleUrlHash('admin'); enterAdmin(); showRecoveryKey(newKey);
-      } catch (e) { shakeAuth('Recovery failed.'); }
+      } catch (e) { shakeAuth(e && e.cloud ? e.message : 'Recovery failed.'); }
     }
 
-    function adminRemovePartition(norm) {
-      if (!confirm(`Delete user "${norm}" permanently?`)) return;
-      localStorage.removeItem(PART_PREFIX + norm);
+    async function adminRemovePartition(norm) {
+      if (!confirm(`Delete user "${norm}" permanently? Their files in online storage are deleted too.`)) return;
+      try {
+        const key = PART_PREFIX + norm;
+        await cloudFetchKey(key);
+        const rec = JSON.parse(kvGet(key) || 'null');
+        if (rec && rec.adminWrappedDEK && rec.content) {
+          try {
+            const rawKey = new Uint8Array(await crypto.subtle.decrypt({ name: 'RSA-OAEP' }, adminRsaPriv, new Uint8Array(rec.adminWrappedDEK)));
+            const aesKey = await crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['decrypt']);
+            const vault = parseVaultPayload(textDecoder.decode(await decryptPacket(rec.content, aesKey)));
+            const ids = []; for (const f of vault.files) for (let c = 0; c < f.parts; c++) ids.push(`${f.id}_p${c}`);
+            await removeBinaryChunks(ids);
+          } catch (e) { /* could not clean files: still delete the account */ }
+        }
+        await kvRemoveNow(key);
+      } catch (e) { setFeedback('adminFeedback', e && e.cloud ? e.message : 'Delete failed.', true); return; }
       if (openedUserRow === norm) openedUserRow = '';
       renderAdminList(); setFeedback('adminFeedback', 'User deleted.');
     }
 
     function lockSession() {
       closeMediaViewerModal(); dismissRecoveryKey();
-      activeUsername = ''; activeRawKey = null; activeAesKey = null; activePartitionRecord = null; adminRsaPriv = null;
-      openedUserRow = ''; currentFolderId = 'root'; driveFilter = 'my'; openDotsMenuKey = null; directConverterFile = null; revealedPasswords.clear();
+      activeUsername = ''; activeRawKey = null; activeAesKey = null; activePartitionRecord = null; activeRev = 0; adminRsaPriv = null;
+      openedUserRow = ''; currentFolderId = 'root'; driveFilter = 'my'; openDotsMenuKey = null; directConverterFile = null; convCache = { id: '', blob: null }; revealedPasswords.clear();
       cancelItemPasswordDrawer();
       vaultData = { folders: [], files: [], notes: [], passwords: [], expenses: [] };
 
