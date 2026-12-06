@@ -984,7 +984,13 @@
     //  Encrypted file chunks live in the "chunks" storage bucket.
     // ============================================================
     const sleep = ms => new Promise(r => setTimeout(r, ms));
-    function cloudHeaders(extra = {}) { return Object.assign({ apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY }, extra); }
+    // New "sb_publishable_" keys are not JWTs, so they go in the apikey header only.
+    // Old-style "eyJ..." anon keys also need the Authorization header.
+    function cloudHeaders(extra = {}) {
+      const h = { apikey: SUPABASE_KEY };
+      if (SUPABASE_KEY.startsWith('eyJ')) h.Authorization = 'Bearer ' + SUPABASE_KEY;
+      return Object.assign(h, extra);
+    }
     function cloudError(msg) { const e = new Error(msg); e.cloud = true; return e; }
 
     const kvCache = new Map();
@@ -1057,7 +1063,10 @@
       let r;
       try { r = await fetch(`${SUPABASE_URL}/rest/v1/kv?select=key,value,updated_at`, { headers: cloudHeaders() }); }
       catch (e) { throw cloudError('Cannot reach the online database. Check your internet and try again.'); }
-      if (!r.ok) throw cloudError(`Online database error (${r.status}). Check the Supabase setup.`);
+      if (!r.ok) {
+        let detail = ''; try { detail = (await r.text()).slice(0, 200); } catch (e) {}
+        throw cloudError(`Online database error (${r.status}). ${detail || 'Check the Supabase setup.'}`);
+      }
       const rows = await r.json();
       const seen = new Set();
       for (const row of rows) {
